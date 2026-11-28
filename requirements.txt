@@ -1,0 +1,9 @@
+streamlit
+anthropic
+pydantic
+pdfplumber
+python-dateutil
+python-dotenv
+pandas
+scipy
+matplotlib
