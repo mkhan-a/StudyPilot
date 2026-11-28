@@ -153,6 +153,7 @@ activemq-data/
 .env
 .envrc
 .venv
+.venv/
 env/
 venv/
 ENV/
@@ -222,7 +223,3 @@ __marimo__/
 # Streamlit
 .streamlit/secrets.toml
 
-.venv/
-.env
-.streamlit/secrets.toml
-__pycache__/
