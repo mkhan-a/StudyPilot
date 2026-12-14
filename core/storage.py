@@ -45,6 +45,24 @@ def check_login(username: str, password: str) -> bool:
     return secrets.compare_digest(_hash(password, stored["salt"]), stored["hash"])
 
 
+def change_password(username: str, current: str, new: str) -> str | None:
+    """Replace the password after checking the current one. Returns an error message, or None."""
+    if not check_login(username, current):
+        return "Your current password is wrong."
+    if len(new) < 6:
+        return "Use a new password of at least 6 characters."
+    data = json.loads(_file(username).read_text())
+    salt = secrets.token_hex(16)                 # a fresh salt for the new password
+    data["password"] = {"salt": salt, "hash": _hash(new, salt)}
+    _file(username).write_text(json.dumps(data))
+    return None
+
+
+def delete_account(username: str) -> None:
+    """Delete the account and its saved plan for good."""
+    _file(username).unlink(missing_ok=True)
+
+
 def save_plan(username: str, ss) -> None:
     """Write the student's tasks, sessions, schedule, free time and classes to their file."""
     data = json.loads(_file(username).read_text())
@@ -54,8 +72,10 @@ def save_plan(username: str, ss) -> None:
         "placed": [s.model_dump(mode="json") for s in ss.placed],
         "unscheduled": [s.model_dump(mode="json") for s in ss.unscheduled],
         "avail": ss.avail.model_dump(mode="json"),
-        "classes": {name: {"days": c["days"], "start": c["start"].isoformat(),
-                           "end": c["end"].isoformat()} for name, c in ss.classes.items()},
+        "classes": {name: {"days": c["days"],
+                           "times": {d: {"start": x["start"].isoformat(), "end": x["end"].isoformat()}
+                                     for d, x in c["times"].items()}}
+                    for name, c in ss.classes.items()},
     }
     _file(username).write_text(json.dumps(data))
 
@@ -70,6 +90,11 @@ def load_plan(username: str, ss) -> None:
     ss.placed = [Session.model_validate(s) for s in plan["placed"]]
     ss.unscheduled = [Session.model_validate(s) for s in plan["unscheduled"]]
     ss.avail = Availability.model_validate(plan["avail"])
-    ss.classes = {name: {"days": c["days"], "start": time.fromisoformat(c["start"]),
-                         "end": time.fromisoformat(c["end"])}
-                  for name, c in plan["classes"].items()}
+    ss.classes = {}
+    for name, c in plan["classes"].items():
+        # Plans saved before per-day times had one start and end for every day.
+        times = c.get("times") or {d: {"start": c["start"], "end": c["end"]} for d in c["days"]}
+        ss.classes[name] = {"days": c["days"],
+                            "times": {d: {"start": time.fromisoformat(x["start"]),
+                                          "end": time.fromisoformat(x["end"])}
+                                      for d, x in times.items()}}

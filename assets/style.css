@@ -49,3 +49,25 @@ section[data-testid="stSidebar"] label[data-testid="stRadioOption"]:hover p {
     text-align: center;
     padding-bottom: 1.45rem;
 }
+
+/* 3. Courses page: the AI notice under Extract tasks, plain text, no box. */
+.ai-notice {
+    text-align: center;
+    font-style: italic;
+    color: #800020;
+}
+
+/* burgundy */
+
+/* 4. Account page: the Delete my account button, burgundy. */
+.st-key-delete_account button {
+    background: #800020;
+    border-color: #800020;
+    color: #ffffff;
+}
+
+.st-key-delete_account button:hover {
+    background: #5c0017;
+    border-color: #5c0017;
+    color: #ffffff;
+}
