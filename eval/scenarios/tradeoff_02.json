@@ -1,0 +1,75 @@
+{
+  "group": "tradeoff",
+  "today": "2026-11-16",
+  "availability": {
+    "weekly_hours": {
+      "Mon": 1.5,
+      "Tue": 3,
+      "Wed": 1.5,
+      "Thu": 3,
+      "Fri": 3,
+      "Sat": 1.5,
+      "Sun": 2
+    },
+    "daily_cap": 4
+  },
+  "tasks": [
+    {
+      "id": "a",
+      "course": "STAT",
+      "title": "Homework 6",
+      "type": "assignment",
+      "due_date": "2026-11-25",
+      "weight": 8,
+      "est_hours": 2,
+      "difficulty": 3
+    },
+    {
+      "id": "b",
+      "course": "PSYC",
+      "title": "Group presentation",
+      "type": "project",
+      "due_date": "2026-11-25",
+      "weight": 19,
+      "est_hours": 16,
+      "difficulty": 2
+    },
+    {
+      "id": "c",
+      "course": "STAT",
+      "title": "Homework 7",
+      "type": "assignment",
+      "due_date": "2026-12-04",
+      "weight": 10,
+      "est_hours": 4,
+      "difficulty": 5
+    },
+    {
+      "id": "d",
+      "course": "ENG",
+      "title": "Essay draft",
+      "type": "assignment",
+      "due_date": "2026-11-28",
+      "weight": 7,
+      "est_hours": 2,
+      "difficulty": 3
+    },
+    {
+      "id": "e",
+      "course": "HIST",
+      "title": "Primary source analysis",
+      "type": "assignment",
+      "due_date": "2026-11-29",
+      "weight": 11,
+      "est_hours": 8,
+      "difficulty": 5
+    }
+  ],
+  "expected_rank": [
+    "Group presentation",
+    "Homework 6",
+    "Essay draft",
+    "Primary source analysis",
+    "Homework 7"
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "scenario": "normal_04",
+  "message": "skipped my reflection 3 session yesterday, and I'm busy Saturday",
+  "expected": [
+    {
+      "kind": "session_missed",
+      "task": "Reflection 3"
+    },
+    {
+      "kind": "availability_changed"
+    }
+  ]
+}

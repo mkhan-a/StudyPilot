@@ -1,0 +1,64 @@
+{
+  "group": "impossible",
+  "today": "2026-11-16",
+  "availability": {
+    "weekly_hours": {
+      "Mon": 0.5,
+      "Tue": 0.5,
+      "Wed": 0.5,
+      "Thu": 1,
+      "Fri": 0.5,
+      "Sat": 0.5,
+      "Sun": 1
+    },
+    "daily_cap": 4
+  },
+  "tasks": [
+    {
+      "id": "a",
+      "course": "BIO",
+      "title": "Midterm",
+      "type": "exam",
+      "due_date": "2026-11-23",
+      "weight": 25,
+      "est_hours": 9,
+      "difficulty": 1
+    },
+    {
+      "id": "b",
+      "course": "ENG",
+      "title": "Reading response",
+      "type": "assignment",
+      "due_date": "2026-11-21",
+      "weight": 8,
+      "est_hours": 4,
+      "difficulty": 2
+    },
+    {
+      "id": "c",
+      "course": "CHEM",
+      "title": "Final exam",
+      "type": "exam",
+      "due_date": "2026-11-19",
+      "weight": 25,
+      "est_hours": 11,
+      "difficulty": 1
+    },
+    {
+      "id": "d",
+      "course": "STAT",
+      "title": "Exam 2",
+      "type": "exam",
+      "due_date": "2026-11-22",
+      "weight": 24,
+      "est_hours": 12,
+      "difficulty": 2
+    }
+  ],
+  "expected_rank": [
+    "Final exam",
+    "Exam 2",
+    "Midterm",
+    "Reading response"
+  ]
+}

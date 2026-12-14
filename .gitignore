@@ -223,7 +223,9 @@ __marimo__/
 # Streamlit
 .streamlit/secrets.toml
 
-test.pdf
+
 try_extract.py
 try_sessions.py
 try_updates.py
+eval/syllabi/*.pdf
+data/users/

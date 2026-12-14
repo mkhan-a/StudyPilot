@@ -1,0 +1,53 @@
+{
+  "group": "normal",
+  "today": "2026-11-16",
+  "availability": {
+    "weekly_hours": {
+      "Mon": 2,
+      "Tue": 4,
+      "Wed": 2,
+      "Thu": 2,
+      "Fri": 4,
+      "Sat": 3,
+      "Sun": 4
+    },
+    "daily_cap": 4
+  },
+  "tasks": [
+    {
+      "id": "a",
+      "course": "PSYC",
+      "title": "Final exam",
+      "type": "exam",
+      "due_date": "2026-11-27",
+      "weight": 27,
+      "est_hours": 13,
+      "difficulty": 5
+    },
+    {
+      "id": "b",
+      "course": "BIO",
+      "title": "Quiz 6",
+      "type": "quiz",
+      "due_date": "2026-12-04",
+      "weight": 4,
+      "est_hours": 2,
+      "difficulty": 5
+    },
+    {
+      "id": "c",
+      "course": "BIO",
+      "title": "Lab Report 4",
+      "type": "assignment",
+      "due_date": "2026-12-05",
+      "weight": 10,
+      "est_hours": 4,
+      "difficulty": 2
+    }
+  ],
+  "expected_rank": [
+    "Final exam",
+    "Lab Report 4",
+    "Quiz 6"
+  ]
+}

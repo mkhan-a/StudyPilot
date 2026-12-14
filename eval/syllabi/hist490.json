@@ -1,0 +1,16 @@
+{
+  "semester_start": "2025-09-02",
+  "class_day": 1,
+  "items": [
+    {"title": "Project Site Description", "due_date": "2025-10-06", "weight": 5, "case": "relative", "note": "'Due: Week 6'; schedule says Mon Oct 6 by 8:00 am. 25% group / 5 assignments"},
+    {"title": "Secondary Source Report", "due_date": "2025-10-21", "weight": 5, "case": "relative", "note": "'Due: Week 8'; schedule says due Oct 21"},
+    {"title": "Primary Source Report", "due_date": "2025-10-27", "weight": 5, "case": "ambiguous", "note": "'Due: Week 9'; schedule says both 'due Oct 28' and 'post Mon. Oct 27'"},
+    {"title": "Image Analysis or Scientific Data Analysis", "due_date": "2025-11-04", "weight": 5, "case": "relative", "note": "'Due: Week 10'; schedule says due Nov. 4th"},
+    {"title": "Oral Interview or Video Story", "due_date": "2025-11-25", "weight": 5, "case": "relative", "note": "'Due: Week 13'; schedule says due 3 weeks after Nov 4"},
+    {"title": "Paper Outline", "due_date": "2025-11-16", "weight": null, "case": "ambiguous", "note": "'Due: Week 12' but schedule says email draft by Sun Nov 16 (week 11). Part of Final Paper 50%"},
+    {"title": "Introduction and Conclusion", "due_date": "2025-12-01", "weight": null, "case": "plain", "note": "Schedule only: post by Mon Dec 1, 8:00 am"},
+    {"title": "Paper Draft", "due_date": "2025-12-08", "weight": null, "case": "ambiguous", "note": "'Due: Week 15'; schedule says Mon Dec 8 or Wed Dec 10 (two workshop groups)"},
+    {"title": "Final Paper", "due_date": "2025-12-16", "weight": 50, "case": "plain"},
+    {"title": "In-Class Participation and On-Line Reader's Responses", "due_date": null, "weight": 25, "case": "ambiguous", "note": "Recurring responses due 8:00 am before each class"}
+  ]
+}

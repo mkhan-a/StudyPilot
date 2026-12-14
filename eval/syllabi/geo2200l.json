@@ -1,0 +1,25 @@
+{
+  "semester_start": "2025-08-21",
+  "class_day": 3,
+  "items": [
+    {"title": "Course Orientation Quiz", "due_date": "2025-08-21", "weight": null, "case": "table", "note": "Points are per module (300 of 1500 = 20%), not per item"},
+    {"title": "Scales of Weather and Climate (P1.7)", "due_date": "2025-08-24", "weight": null, "case": "table", "note": "Points are per module (300 of 1500 = 20%), not per item"},
+    {"title": "Module 1, Part 1: Climatology Basics", "due_date": "2025-08-25", "weight": null, "case": "table", "note": "Points are per module (300 of 1500 = 20%), not per item"},
+    {"title": "Climate Study (P2.11)", "due_date": "2025-08-29", "weight": null, "case": "table", "note": "Points are per module (300 of 1500 = 20%), not per item"},
+    {"title": "Module 1, Part 2: Regional Climate Drivers", "due_date": "2025-08-29", "weight": null, "case": "ambiguous", "note": "Syllabus says 'Aug 29, 2026' - a typo in a Fall 2025 course"},
+    {"title": "Module 1, Part 3: Local Weather Stories", "due_date": "2025-09-05", "weight": null, "case": "table", "note": "Points are per module (300 of 1500 = 20%), not per item"},
+    {"title": "Module 2, Part 1: Earth's Meteorological Monsters", "due_date": "2025-09-12", "weight": null, "case": "table", "note": "Points are per module (300 of 1500 = 20%), not per item"},
+    {"title": "Module 2, Part 2: Hurricane Anatomy", "due_date": "2025-09-19", "weight": null, "case": "table", "note": "Points are per module (300 of 1500 = 20%), not per item"},
+    {"title": "Module 2, Part 3: Putting Hurricanes on the Map", "due_date": "2025-09-26", "weight": null, "case": "table", "note": "Points are per module (300 of 1500 = 20%), not per item"},
+    {"title": "Module 3, Part 1: Rising Concerns Over Rising Sea Levels", "due_date": "2025-10-03", "weight": null, "case": "table", "note": "Points are per module (300 of 1500 = 20%), not per item"},
+    {"title": "Module 3, Part 2: Temperature: A Global Trendsetter", "due_date": "2025-10-10", "weight": null, "case": "table", "note": "Points are per module (300 of 1500 = 20%), not per item"},
+    {"title": "Module 3, Part 3: Warm With a Chance of Melting", "due_date": "2025-10-16", "weight": null, "case": "table", "note": "Points are per module (300 of 1500 = 20%), not per item"},
+    {"title": "Module 4, Part 1: Finding Coral's Ideal Environment", "due_date": "2025-10-24", "weight": null, "case": "table", "note": "Points are per module (300 of 1500 = 20%), not per item"},
+    {"title": "Module 4, Part 2: Factors That Impact Coral Health", "due_date": "2025-10-31", "weight": null, "case": "table", "note": "Points are per module (300 of 1500 = 20%), not per item"},
+    {"title": "Module 4, Part 3: Predict Bleaching", "due_date": "2025-11-07", "weight": null, "case": "table", "note": "Points are per module (300 of 1500 = 20%), not per item"},
+    {"title": "Module 5, Part 1: Worldwide Water Distribution", "due_date": "2025-11-14", "weight": null, "case": "table", "note": "Points are per module (300 of 1500 = 20%), not per item"},
+    {"title": "Module 5, Part 2: Normal Climate Patterns", "due_date": "2025-11-21", "weight": null, "case": "table", "note": "Points are per module (300 of 1500 = 20%), not per item"},
+    {"title": "Module 5, Part 3: Maps That Describe Climate", "due_date": "2025-11-28", "weight": null, "case": "table", "note": "Points are per module (300 of 1500 = 20%), not per item"},
+    {"title": "Extra Credit Assignment: Talking About the Weather", "due_date": "2025-12-03", "weight": null, "case": "table", "note": "Points are per module (300 of 1500 = 20%), not per item"}
+  ]
+}

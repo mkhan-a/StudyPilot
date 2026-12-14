@@ -1,0 +1,75 @@
+{
+  "group": "tradeoff",
+  "today": "2026-11-16",
+  "availability": {
+    "weekly_hours": {
+      "Mon": 1.5,
+      "Tue": 2,
+      "Wed": 3,
+      "Thu": 2,
+      "Fri": 2,
+      "Sat": 3,
+      "Sun": 1.5
+    },
+    "daily_cap": 4
+  },
+  "tasks": [
+    {
+      "id": "a",
+      "course": "CHEM",
+      "title": "Final exam",
+      "type": "exam",
+      "due_date": "2026-11-29",
+      "weight": 23,
+      "est_hours": 13,
+      "difficulty": 1
+    },
+    {
+      "id": "b",
+      "course": "STAT",
+      "title": "Homework 7",
+      "type": "assignment",
+      "due_date": "2026-11-28",
+      "weight": 12,
+      "est_hours": 3,
+      "difficulty": 2
+    },
+    {
+      "id": "c",
+      "course": "ENG",
+      "title": "Reading response",
+      "type": "assignment",
+      "due_date": "2026-11-24",
+      "weight": 11,
+      "est_hours": 6,
+      "difficulty": 4
+    },
+    {
+      "id": "d",
+      "course": "HIST",
+      "title": "Map quiz",
+      "type": "quiz",
+      "due_date": "2026-11-27",
+      "weight": 5,
+      "est_hours": 1,
+      "difficulty": 3
+    },
+    {
+      "id": "e",
+      "course": "BIO",
+      "title": "Quiz 6",
+      "type": "quiz",
+      "due_date": "2026-11-27",
+      "weight": 2,
+      "est_hours": 3,
+      "difficulty": 3
+    }
+  ],
+  "expected_rank": [
+    "Reading response",
+    "Final exam",
+    "Homework 7",
+    "Map quiz",
+    "Quiz 6"
+  ]
+}

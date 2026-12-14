@@ -1,0 +1,64 @@
+{
+  "group": "overlap",
+  "today": "2026-11-16",
+  "availability": {
+    "weekly_hours": {
+      "Mon": 3,
+      "Tue": 2,
+      "Wed": 3,
+      "Thu": 2,
+      "Fri": 2,
+      "Sat": 2,
+      "Sun": 3
+    },
+    "daily_cap": 4
+  },
+  "tasks": [
+    {
+      "id": "a",
+      "course": "BIO",
+      "title": "Quiz 6",
+      "type": "quiz",
+      "due_date": "2026-11-21",
+      "weight": 4,
+      "est_hours": 2,
+      "difficulty": 2
+    },
+    {
+      "id": "b",
+      "course": "STAT",
+      "title": "Homework 7",
+      "type": "assignment",
+      "due_date": "2026-11-21",
+      "weight": 5,
+      "est_hours": 3,
+      "difficulty": 5
+    },
+    {
+      "id": "c",
+      "course": "STAT",
+      "title": "Homework 6",
+      "type": "assignment",
+      "due_date": "2026-11-20",
+      "weight": 7,
+      "est_hours": 7,
+      "difficulty": 5
+    },
+    {
+      "id": "d",
+      "course": "CHEM",
+      "title": "Final exam",
+      "type": "exam",
+      "due_date": "2026-11-20",
+      "weight": 28,
+      "est_hours": 10,
+      "difficulty": 1
+    }
+  ],
+  "expected_rank": [
+    "Final exam",
+    "Homework 6",
+    "Homework 7",
+    "Quiz 6"
+  ]
+}

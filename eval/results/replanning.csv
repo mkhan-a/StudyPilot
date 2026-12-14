@@ -1,0 +1,11 @@
+event,scenario,changes_expected,changes_understood,all_understood,extra_changes,valid_after,conflict_reported,plan_unchanged_share
+event_01,normal_01,1,1,True,0,True,False,1.0
+event_02,normal_02,1,1,True,0,True,False,0.75
+event_03,normal_03,1,1,True,0,True,False,0.73
+event_04,normal_04,2,2,True,0,True,False,0.75
+event_05,normal_05,1,1,True,0,True,False,0.6
+event_06,tradeoff_01,1,1,True,0,True,False,0.92
+event_07,tradeoff_02,1,1,True,0,True,False,0.43
+event_08,tradeoff_03,1,1,True,0,True,True,0.52
+event_09,tradeoff_04,2,2,True,0,True,True,0.79
+event_10,tradeoff_05,1,1,True,0,True,True,0.31

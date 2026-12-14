@@ -1,0 +1,7 @@
+# StudyPilot's look: blue and green. Streamlit reads this file when the app starts.
+[theme]
+base = "light"
+primaryColor = "#1d4ed8"              # blue: main buttons, tabs, checkboxes, links
+backgroundColor = "#ffffff"           # white page
+secondaryBackgroundColor = "#e8f5ee"  # light green: sidebar, input boxes, table headers
+textColor = "#0f2a3d"                 # dark blue-gray text

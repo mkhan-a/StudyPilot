@@ -1,0 +1,11 @@
+{
+  "semester_start": "2025-01-08",
+  "class_day": 1,
+  "items": [
+    {"title": "Attendance and participation", "due_date": null, "weight": 25, "case": "ambiguous"},
+    {"title": "Project proposal and outline", "due_date": "2025-02-22", "weight": 10, "case": "ambiguous"},
+    {"title": "First draft", "due_date": "2025-03-21", "weight": 10, "case": "plain"},
+    {"title": "Peer review", "due_date": "2025-03-25", "weight": 10, "case": "plain"},
+    {"title": "Final draft", "due_date": "2025-04-25", "weight": 45, "case": "plain"}
+  ]
+}

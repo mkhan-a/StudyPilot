@@ -15,6 +15,7 @@ class Task(BaseModel):
     type: TaskType = "assignment"
     due_date: Optional[date] = None   # None until we know the real date
     due_text: str = ""                # the exact words the syllabus used
+    details: str = ""                 # the syllabus's own description of the task
     weight: Optional[float] = None    # % of the course grade, e.g. 20
     est_hours: float = 2.0            # total hours the task needs
     hours_done: float = 0.0
@@ -33,7 +34,7 @@ class Session(BaseModel):
     activity: str                     # e.g. "Practice problems 1-10, Ch. 4"
     hours: float
     day: Optional[date] = None        # None = not placed on the calendar yet
-    status: Literal["planned", "done", "missed"] = "planned"
+    status: Literal["planned", "in_progress", "done", "missed"] = "planned"
 
 
 class Availability(BaseModel):
@@ -63,11 +64,16 @@ class ExtractedTask(BaseModel):
     type: TaskType
     due_text: str                     # copied word for word from the syllabus
     weight: Optional[float] = None    # % of grade, or None if not stated
+    points: Optional[float] = None    # points instead of %, if that's what the syllabus uses
+    category: Optional[str] = None    # the grading category it belongs to, e.g. "Homework"
+    category_weight: Optional[float] = None   # that category's % of the grade, e.g. 30
+    details: str = ""                 # the syllabus's description of the item, copied
     est_hours: float                  # the AI's guess; the student confirms it
 
 
 class ExtractionResult(BaseModel):
     tasks: list[ExtractedTask]
+    total_points: Optional[float] = None   # the course's total points, if stated
 
 
 class PlannedSession(BaseModel):

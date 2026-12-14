@@ -1,0 +1,64 @@
+{
+  "group": "impossible",
+  "today": "2026-11-16",
+  "availability": {
+    "weekly_hours": {
+      "Mon": 1,
+      "Tue": 1,
+      "Wed": 0.5,
+      "Thu": 1,
+      "Fri": 0.5,
+      "Sat": 0.5,
+      "Sun": 1
+    },
+    "daily_cap": 4
+  },
+  "tasks": [
+    {
+      "id": "a",
+      "course": "HIST",
+      "title": "Research paper",
+      "type": "project",
+      "due_date": "2026-11-19",
+      "weight": 16,
+      "est_hours": 11,
+      "difficulty": 1
+    },
+    {
+      "id": "b",
+      "course": "CHEM",
+      "title": "Problem Set 8",
+      "type": "assignment",
+      "due_date": "2026-11-19",
+      "weight": 9,
+      "est_hours": 4,
+      "difficulty": 1
+    },
+    {
+      "id": "c",
+      "course": "CHEM",
+      "title": "Lab Report 5",
+      "type": "assignment",
+      "due_date": "2026-11-20",
+      "weight": 9,
+      "est_hours": 8,
+      "difficulty": 2
+    },
+    {
+      "id": "d",
+      "course": "ENG",
+      "title": "Reading response",
+      "type": "assignment",
+      "due_date": "2026-11-22",
+      "weight": 9,
+      "est_hours": 5,
+      "difficulty": 2
+    }
+  ],
+  "expected_rank": [
+    "Research paper",
+    "Problem Set 8",
+    "Lab Report 5",
+    "Reading response"
+  ]
+}

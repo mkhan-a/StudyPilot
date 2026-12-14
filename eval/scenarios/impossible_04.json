@@ -1,0 +1,64 @@
+{
+  "group": "impossible",
+  "today": "2026-11-16",
+  "availability": {
+    "weekly_hours": {
+      "Mon": 1,
+      "Tue": 0.5,
+      "Wed": 1,
+      "Thu": 0.5,
+      "Fri": 0.5,
+      "Sat": 1,
+      "Sun": 1
+    },
+    "daily_cap": 4
+  },
+  "tasks": [
+    {
+      "id": "a",
+      "course": "ENG",
+      "title": "Essay draft",
+      "type": "assignment",
+      "due_date": "2026-11-20",
+      "weight": 11,
+      "est_hours": 4,
+      "difficulty": 1
+    },
+    {
+      "id": "b",
+      "course": "ENG",
+      "title": "Final essay",
+      "type": "assignment",
+      "due_date": "2026-11-20",
+      "weight": 5,
+      "est_hours": 2,
+      "difficulty": 3
+    },
+    {
+      "id": "c",
+      "course": "CHEM",
+      "title": "Problem Set 8",
+      "type": "assignment",
+      "due_date": "2026-11-22",
+      "weight": 7,
+      "est_hours": 2,
+      "difficulty": 1
+    },
+    {
+      "id": "d",
+      "course": "STAT",
+      "title": "Homework 6",
+      "type": "assignment",
+      "due_date": "2026-11-22",
+      "weight": 9,
+      "est_hours": 6,
+      "difficulty": 2
+    }
+  ],
+  "expected_rank": [
+    "Essay draft",
+    "Final essay",
+    "Homework 6",
+    "Problem Set 8"
+  ]
+}

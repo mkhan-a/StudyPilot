@@ -1,0 +1,16 @@
+{
+  "semester_start": "2026-01-27",
+  "items": [
+    {"title": "In-Class Activity 1", "due_date": "2026-02-05", "weight": 6.67, "case": "table"},
+    {"title": "Dialogue Reflection 1", "due_date": "2026-02-13", "weight": 6.67, "case": "table"},
+    {"title": "In-Class Activity 2", "due_date": "2026-02-26", "weight": 6.67, "case": "table"},
+    {"title": "Dialogue Reflection 2", "due_date": "2026-03-06", "weight": 6.67, "case": "table"},
+    {"title": "In-Class Activity 3", "due_date": "2026-03-12", "weight": 6.67, "case": "table"},
+    {"title": "Dialogue Reflection 3", "due_date": "2026-03-27", "weight": 6.67, "case": "table"},
+    {"title": "In-Class Activity 4", "due_date": "2026-04-09", "weight": 6.67, "case": "table"},
+    {"title": "Dialogue Reflection 4", "due_date": "2026-04-17", "weight": 6.67, "case": "table"},
+    {"title": "In-Class Activity 5", "due_date": "2026-04-30", "weight": 6.67, "case": "table"},
+    {"title": "Dialogue Reflection 5", "due_date": "2026-05-08", "weight": 6.67, "case": "table"},
+    {"title": "Final Essay Exam", "due_date": "2026-05-19", "weight": 33.33, "case": "plain"}
+  ]
+}

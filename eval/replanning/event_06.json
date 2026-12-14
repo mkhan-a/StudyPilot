@@ -1,0 +1,11 @@
+{
+  "scenario": "tradeoff_01",
+  "message": "Homework 6 got moved to Friday",
+  "expected": [
+    {
+      "kind": "deadline_moved",
+      "task": "Homework 6",
+      "date": "2026-11-20"
+    }
+  ]
+}

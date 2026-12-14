@@ -1,0 +1,9 @@
+{
+  "scenario": "normal_03",
+  "message": "I'm busy all day Saturday",
+  "expected": [
+    {
+      "kind": "availability_changed"
+    }
+  ]
+}

@@ -6,10 +6,27 @@ from datetime import date, timedelta
 from core.models import Availability, Session, Task
 from core.priority import WEIGHTS, priority, rank
 
+LEAD_DAYS = 14      # start each task at most this many days before it's due, if it fits
+
 
 def last_study_day(task: Task) -> date:
     """Work must be finished the day before the due date."""
     return task.due_date - timedelta(days=1)
+
+
+def days_to_try(task: Task, today: date) -> list[date]:
+    """The days a task's sessions may use, best first: the last LEAD_DAYS days before
+    it's due (earliest first), then, only if needed, earlier days (closest first)."""
+    start = max(today, task.due_date - timedelta(days=LEAD_DAYS))
+    window, before, day = [], [], start
+    while day <= last_study_day(task):
+        window.append(day)
+        day += timedelta(days=1)
+    day = start - timedelta(days=1)
+    while day >= today:
+        before.append(day)
+        day -= timedelta(days=1)
+    return window + before
 
 
 def find_conflicts(tasks, avail: Availability, today: date) -> list[dict]:
@@ -56,13 +73,14 @@ def schedule(tasks, sessions, avail: Availability, today: date, weights=WEIGHTS)
     """Place sessions on days. Returns (placed_sessions, unscheduled_sessions).
 
     Step 1: decide what fits, cutting the lowest-priority work first if needed.
-    Step 2: earliest deadline first, fill the earliest free days with that work.
+    Step 2: earliest deadline first, place that work in the two weeks before each
+            deadline, using earlier days only when those are full.
     """
     by_id = {t.id: t for t in tasks}
     allowed = fit_by_priority(tasks, avail, today, weights)
     todo, unscheduled = [], []
     for s in sessions:
-        if s.status != "planned" or s.task_id not in by_id:
+        if s.status not in ("planned", "in_progress") or s.task_id not in by_id:
             continue
         take = min(s.hours, allowed.get(s.task_id, 0.0))
         allowed[s.task_id] = allowed.get(s.task_id, 0.0) - take
@@ -78,17 +96,19 @@ def schedule(tasks, sessions, avail: Availability, today: date, weights=WEIGHTS)
     used = defaultdict(float)                  # hours already planned on each day
     placed = []
     for s in todo:
-        task, left, day, part = by_id[s.task_id], s.hours, today, 1
-        while left > 0.01 and day <= last_study_day(task):
+        task, left, part = by_id[s.task_id], s.hours, 1
+        for day in days_to_try(task, today):
+            if left <= 0.01:
+                break
             room = avail.hours_on(day) - used[day]
             if room > 0.01:
                 chunk = round(min(left, room), 2)
                 name = s.activity if part == 1 and chunk == s.hours else f"{s.activity} (part {part})"
-                placed.append(Session(task_id=s.task_id, activity=name, hours=chunk, day=day))
+                placed.append(Session(task_id=s.task_id, activity=name, hours=chunk, day=day,
+                                      status=s.status))
                 used[day] += chunk
                 left -= chunk
                 part += 1
-            day += timedelta(days=1)
         if left > 0.01:                        # safety net: should not happen after step 1
             unscheduled.append(Session(task_id=s.task_id, activity=s.activity,
                                        hours=round(left, 2)))
@@ -110,3 +130,9 @@ def check_schedule(placed, tasks, avail: Availability) -> list[str]:
         if hours > avail.hours_on(day) + 1e-9:
             problems.append(f"{day}: {hours} h planned, only {avail.hours_on(day)} h free")
     return problems
+
+def without_classes(avail: Availability, class_hours: dict[str, float]) -> Availability:
+    """The student's free hours with class time taken out of each weekday.
+    E.g. 4 h free on Monday with a 1.25 h class leaves 2.75 h for studying."""
+    hours = {d: max(0.0, h - class_hours.get(d, 0.0)) for d, h in avail.weekly_hours.items()}
+    return avail.model_copy(update={"weekly_hours": hours})

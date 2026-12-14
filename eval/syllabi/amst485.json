@@ -1,0 +1,13 @@
+{
+  "semester_start": "2025-01-13",
+  "class_day": 0,
+  "items": [
+    {"title": "Proposal (first version)", "due_date": "2025-01-24", "weight": null, "case": "plain", "note": "Graded as part of Proposal 10%; first version due at noon"},
+    {"title": "Proposal (final version)", "due_date": "2025-01-31", "weight": 10, "case": "plain"},
+    {"title": "Annotated Bibliography", "due_date": "2025-02-14", "weight": 20, "case": "ambiguous", "note": "Grading list calls it 'Literature Review 20%'"},
+    {"title": "Senior Thesis: first ten pages", "due_date": "2025-02-28", "weight": null, "case": "plain", "note": "Part of Senior Thesis 70%"},
+    {"title": "Senior Thesis: finished research paper", "due_date": "2025-03-31", "weight": null, "case": "plain", "note": "Part of Senior Thesis 70%; title and abstract also emailed"},
+    {"title": "Revised Senior Thesis", "due_date": "2025-04-21", "weight": 70, "case": "plain"},
+    {"title": "Departmental Symposium presentation", "due_date": "2025-04-25", "weight": null, "case": "plain", "note": "Required, no weight of its own"}
+  ]
+}

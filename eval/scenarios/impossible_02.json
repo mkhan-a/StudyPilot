@@ -1,0 +1,64 @@
+{
+  "group": "impossible",
+  "today": "2026-11-16",
+  "availability": {
+    "weekly_hours": {
+      "Mon": 0.5,
+      "Tue": 0.5,
+      "Wed": 0.5,
+      "Thu": 0.5,
+      "Fri": 1,
+      "Sat": 0.5,
+      "Sun": 0.5
+    },
+    "daily_cap": 4
+  },
+  "tasks": [
+    {
+      "id": "a",
+      "course": "BIO",
+      "title": "Quiz 6",
+      "type": "quiz",
+      "due_date": "2026-11-19",
+      "weight": 4,
+      "est_hours": 1,
+      "difficulty": 5
+    },
+    {
+      "id": "b",
+      "course": "ENG",
+      "title": "Reading response",
+      "type": "assignment",
+      "due_date": "2026-11-20",
+      "weight": 6,
+      "est_hours": 4,
+      "difficulty": 1
+    },
+    {
+      "id": "c",
+      "course": "BIO",
+      "title": "Midterm",
+      "type": "exam",
+      "due_date": "2026-11-22",
+      "weight": 20,
+      "est_hours": 10,
+      "difficulty": 5
+    },
+    {
+      "id": "d",
+      "course": "CHEM",
+      "title": "Problem Set 8",
+      "type": "assignment",
+      "due_date": "2026-11-22",
+      "weight": 9,
+      "est_hours": 6,
+      "difficulty": 2
+    }
+  ],
+  "expected_rank": [
+    "Midterm",
+    "Quiz 6",
+    "Reading response",
+    "Problem Set 8"
+  ]
+}

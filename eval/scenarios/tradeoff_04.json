@@ -1,0 +1,75 @@
+{
+  "group": "tradeoff",
+  "today": "2026-11-16",
+  "availability": {
+    "weekly_hours": {
+      "Mon": 2,
+      "Tue": 1.5,
+      "Wed": 1.5,
+      "Thu": 3,
+      "Fri": 2,
+      "Sat": 1.5,
+      "Sun": 1.5
+    },
+    "daily_cap": 4
+  },
+  "tasks": [
+    {
+      "id": "a",
+      "course": "PSYC",
+      "title": "Group presentation",
+      "type": "project",
+      "due_date": "2026-11-29",
+      "weight": 23,
+      "est_hours": 16,
+      "difficulty": 4
+    },
+    {
+      "id": "b",
+      "course": "PSYC",
+      "title": "Final exam",
+      "type": "exam",
+      "due_date": "2026-11-30",
+      "weight": 23,
+      "est_hours": 13,
+      "difficulty": 5
+    },
+    {
+      "id": "c",
+      "course": "ENG",
+      "title": "Essay draft",
+      "type": "assignment",
+      "due_date": "2026-11-26",
+      "weight": 8,
+      "est_hours": 8,
+      "difficulty": 4
+    },
+    {
+      "id": "d",
+      "course": "CHEM",
+      "title": "Final exam",
+      "type": "exam",
+      "due_date": "2026-11-24",
+      "weight": 26,
+      "est_hours": 8,
+      "difficulty": 4
+    },
+    {
+      "id": "e",
+      "course": "STAT",
+      "title": "Homework 7",
+      "type": "assignment",
+      "due_date": "2026-11-29",
+      "weight": 10,
+      "est_hours": 2,
+      "difficulty": 2
+    }
+  ],
+  "expected_rank": [
+    "Final exam",
+    "Group presentation",
+    "Essay draft",
+    "Final exam",
+    "Homework 7"
+  ]
+}

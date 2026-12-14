@@ -1,0 +1,64 @@
+{
+  "group": "overlap",
+  "today": "2026-11-16",
+  "availability": {
+    "weekly_hours": {
+      "Mon": 3,
+      "Tue": 2,
+      "Wed": 3,
+      "Thu": 2,
+      "Fri": 3,
+      "Sat": 3,
+      "Sun": 2
+    },
+    "daily_cap": 4
+  },
+  "tasks": [
+    {
+      "id": "a",
+      "course": "ENG",
+      "title": "Final essay",
+      "type": "assignment",
+      "due_date": "2026-11-20",
+      "weight": 5,
+      "est_hours": 8,
+      "difficulty": 3
+    },
+    {
+      "id": "b",
+      "course": "ENG",
+      "title": "Essay draft",
+      "type": "assignment",
+      "due_date": "2026-11-21",
+      "weight": 9,
+      "est_hours": 3,
+      "difficulty": 5
+    },
+    {
+      "id": "c",
+      "course": "PSYC",
+      "title": "Reflection 3",
+      "type": "assignment",
+      "due_date": "2026-11-20",
+      "weight": 12,
+      "est_hours": 8,
+      "difficulty": 3
+    },
+    {
+      "id": "d",
+      "course": "STAT",
+      "title": "Exam 2",
+      "type": "exam",
+      "due_date": "2026-11-25",
+      "weight": 21,
+      "est_hours": 9,
+      "difficulty": 1
+    }
+  ],
+  "expected_rank": [
+    "Reflection 3",
+    "Final essay",
+    "Essay draft",
+    "Exam 2"
+  ]
+}

@@ -1,0 +1,81 @@
+scenario,group,weights,spearman_vs_yours,top3_agreement,plan_same_as_original,work_cut,ranking
+impossible_01,impossible,original,0.7999999999999999,1.0,1.0,Research paper 8.5 h; Problem Set 8 4 h; Lab Report 5 7 h; Reading response 4 h,Research paper > Lab Report 5 > Problem Set 8 > Reading response
+impossible_01,impossible,equal,0.0,0.6666666666666666,0.33,Research paper 11 h; Problem Set 8 4 h; Lab Report 5 4.5 h; Reading response 4 h,Lab Report 5 > Research paper > Reading response > Problem Set 8
+impossible_01,impossible,deadline-heavy,1.0,1.0,1.0,Research paper 8.5 h; Problem Set 8 4 h; Lab Report 5 7 h; Reading response 4 h,Research paper > Problem Set 8 > Lab Report 5 > Reading response
+impossible_01,impossible,grade-heavy,0.7999999999999999,1.0,1.0,Research paper 8.5 h; Problem Set 8 4 h; Lab Report 5 7 h; Reading response 4 h,Research paper > Lab Report 5 > Problem Set 8 > Reading response
+impossible_02,impossible,original,0.7999999999999999,0.6666666666666666,1.0,Quiz 6 1 h; Reading response 4 h; Midterm 6.5 h; Problem Set 8 6 h,Midterm > Quiz 6 > Problem Set 8 > Reading response
+impossible_02,impossible,equal,0.7999999999999999,0.6666666666666666,1.0,Quiz 6 1 h; Reading response 4 h; Midterm 6.5 h; Problem Set 8 6 h,Midterm > Quiz 6 > Problem Set 8 > Reading response
+impossible_02,impossible,deadline-heavy,0.7999999999999999,1.0,0.5,Reading response 4 h; Midterm 7.5 h; Problem Set 8 6 h,Quiz 6 > Midterm > Reading response > Problem Set 8
+impossible_02,impossible,grade-heavy,0.7999999999999999,0.6666666666666666,1.0,Quiz 6 1 h; Reading response 4 h; Midterm 6.5 h; Problem Set 8 6 h,Midterm > Quiz 6 > Problem Set 8 > Reading response
+impossible_03,impossible,original,0.0,0.6666666666666666,1.0,Essay draft 2 h; Lab Report 5 4 h; Group presentation 8 h; Reading response 3 h,Essay draft > Reading response > Group presentation > Lab Report 5
+impossible_03,impossible,equal,0.0,0.6666666666666666,1.0,Essay draft 2 h; Lab Report 5 4 h; Group presentation 8 h; Reading response 3 h,Essay draft > Reading response > Group presentation > Lab Report 5
+impossible_03,impossible,deadline-heavy,0.39999999999999997,1.0,0.57,Essay draft 2 h; Lab Report 5 4 h; Group presentation 7 h; Reading response 4 h,Essay draft > Lab Report 5 > Group presentation > Reading response
+impossible_03,impossible,grade-heavy,0.6000000000000001,0.6666666666666666,0.57,Essay draft 2 h; Lab Report 5 4 h; Group presentation 7 h; Reading response 4 h,Essay draft > Group presentation > Reading response > Lab Report 5
+impossible_04,impossible,original,0.7999999999999999,1.0,1.0,Essay draft 3 h; Problem Set 8 2 h; Homework 6 4.5 h,Final essay > Essay draft > Homework 6 > Problem Set 8
+impossible_04,impossible,equal,0.19999999999999998,1.0,0.29,Essay draft 4 h; Final essay 2 h; Problem Set 8 2 h; Homework 6 1.5 h,Homework 6 > Final essay > Essay draft > Problem Set 8
+impossible_04,impossible,deadline-heavy,1.0,1.0,0.43,Essay draft 1 h; Final essay 2 h; Problem Set 8 2 h; Homework 6 4.5 h,Essay draft > Final essay > Homework 6 > Problem Set 8
+impossible_04,impossible,grade-heavy,0.7999999999999999,1.0,0.43,Essay draft 1 h; Final essay 2 h; Problem Set 8 2 h; Homework 6 4.5 h,Essay draft > Homework 6 > Final essay > Problem Set 8
+impossible_05,impossible,original,0.7999999999999999,0.6666666666666666,1.0,Midterm 8 h; Reading response 4 h; Final exam 9.5 h; Exam 2 10 h,Final exam > Exam 2 > Reading response > Midterm
+impossible_05,impossible,equal,0.7999999999999999,1.0,0.57,Midterm 8 h; Reading response 4 h; Final exam 11 h; Exam 2 8.5 h,Exam 2 > Final exam > Midterm > Reading response
+impossible_05,impossible,deadline-heavy,0.7999999999999999,0.6666666666666666,1.0,Midterm 8 h; Reading response 4 h; Final exam 9.5 h; Exam 2 10 h,Final exam > Exam 2 > Reading response > Midterm
+impossible_05,impossible,grade-heavy,1.0,1.0,1.0,Midterm 8 h; Reading response 4 h; Final exam 9.5 h; Exam 2 10 h,Final exam > Exam 2 > Midterm > Reading response
+normal_01,normal,original,0.5,1.0,1.0,none,Problem Set 8 > Research paper > Homework 7
+normal_01,normal,equal,0.5,1.0,1.0,none,Problem Set 8 > Research paper > Homework 7
+normal_01,normal,deadline-heavy,1.0,1.0,1.0,none,Problem Set 8 > Homework 7 > Research paper
+normal_01,normal,grade-heavy,0.5,1.0,1.0,none,Problem Set 8 > Research paper > Homework 7
+normal_02,normal,original,1.0,1.0,1.0,none,Lab Report 4 > Final essay > Homework 6
+normal_02,normal,equal,1.0,1.0,1.0,none,Lab Report 4 > Final essay > Homework 6
+normal_02,normal,deadline-heavy,1.0,1.0,1.0,none,Lab Report 4 > Final essay > Homework 6
+normal_02,normal,grade-heavy,1.0,1.0,1.0,none,Lab Report 4 > Final essay > Homework 6
+normal_03,normal,original,0.5,1.0,1.0,none,Final exam > Quiz 6 > Lab Report 4
+normal_03,normal,equal,0.5,1.0,1.0,none,Final exam > Quiz 6 > Lab Report 4
+normal_03,normal,deadline-heavy,0.5,1.0,1.0,none,Final exam > Quiz 6 > Lab Report 4
+normal_03,normal,grade-heavy,0.5,1.0,1.0,none,Final exam > Quiz 6 > Lab Report 4
+normal_04,normal,original,0.5,1.0,1.0,none,Reflection 3 > Map quiz > Problem Set 8
+normal_04,normal,equal,-0.5,1.0,1.0,none,Reflection 3 > Problem Set 8 > Map quiz
+normal_04,normal,deadline-heavy,1.0,1.0,1.0,none,Map quiz > Reflection 3 > Problem Set 8
+normal_04,normal,grade-heavy,-0.5,1.0,1.0,none,Reflection 3 > Problem Set 8 > Map quiz
+normal_05,normal,original,1.0,1.0,1.0,none,Final exam > Reflection 3 > Map quiz
+normal_05,normal,equal,1.0,1.0,1.0,none,Final exam > Reflection 3 > Map quiz
+normal_05,normal,deadline-heavy,1.0,1.0,1.0,none,Final exam > Reflection 3 > Map quiz
+normal_05,normal,grade-heavy,1.0,1.0,1.0,none,Final exam > Reflection 3 > Map quiz
+overlap_01,overlap,original,0.7999999999999999,1.0,1.0,Homework 6 7 h; Lab Report 4 2 h,Reflection 3 > Lab Report 4 > Homework 6 > Final exam
+overlap_01,overlap,equal,0.39999999999999997,0.6666666666666666,1.0,Homework 6 7 h; Lab Report 4 2 h,Reflection 3 > Lab Report 4 > Final exam > Homework 6
+overlap_01,overlap,deadline-heavy,0.7999999999999999,1.0,1.0,Homework 6 7 h; Lab Report 4 2 h,Reflection 3 > Lab Report 4 > Homework 6 > Final exam
+overlap_01,overlap,grade-heavy,0.19999999999999998,0.6666666666666666,1.0,Homework 6 7 h; Lab Report 4 2 h,Reflection 3 > Final exam > Lab Report 4 > Homework 6
+overlap_02,overlap,original,1.0,1.0,1.0,Final essay 4 h; Reflection 3 1 h,Midterm > Reflection 3 > Final essay > Primary source analysis
+overlap_02,overlap,equal,1.0,1.0,1.0,Final essay 4 h; Reflection 3 1 h,Midterm > Reflection 3 > Final essay > Primary source analysis
+overlap_02,overlap,deadline-heavy,1.0,1.0,1.0,Final essay 4 h; Reflection 3 1 h,Midterm > Reflection 3 > Final essay > Primary source analysis
+overlap_02,overlap,grade-heavy,1.0,1.0,1.0,Final essay 4 h; Reflection 3 1 h,Midterm > Reflection 3 > Final essay > Primary source analysis
+overlap_03,overlap,original,0.39999999999999997,0.6666666666666666,1.0,none,Exam 2 > Lab Report 4 > Essay draft > Map quiz
+overlap_03,overlap,equal,0.19999999999999998,0.6666666666666666,0.73,none,Exam 2 > Lab Report 4 > Map quiz > Essay draft
+overlap_03,overlap,deadline-heavy,1.0,1.0,1.0,none,Exam 2 > Essay draft > Map quiz > Lab Report 4
+overlap_03,overlap,grade-heavy,0.39999999999999997,0.6666666666666666,1.0,none,Exam 2 > Lab Report 4 > Essay draft > Map quiz
+overlap_04,overlap,original,0.7999999999999999,1.0,1.0,Quiz 6 2 h; Homework 7 1 h; Final exam 7 h,Homework 6 > Final exam > Homework 7 > Quiz 6
+overlap_04,overlap,equal,0.7999999999999999,1.0,1.0,Quiz 6 2 h; Homework 7 1 h; Final exam 7 h,Homework 6 > Final exam > Homework 7 > Quiz 6
+overlap_04,overlap,deadline-heavy,1.0,1.0,0.33,Quiz 6 2 h; Homework 7 1 h; Homework 6 7 h,Final exam > Homework 6 > Homework 7 > Quiz 6
+overlap_04,overlap,grade-heavy,1.0,1.0,0.33,Quiz 6 2 h; Homework 7 1 h; Homework 6 7 h,Final exam > Homework 6 > Homework 7 > Quiz 6
+overlap_05,overlap,original,0.7999999999999999,1.0,1.0,Final essay 6 h,Reflection 3 > Essay draft > Final essay > Exam 2
+overlap_05,overlap,equal,1.0,1.0,1.0,Final essay 6 h,Reflection 3 > Final essay > Essay draft > Exam 2
+overlap_05,overlap,deadline-heavy,1.0,1.0,1.0,Final essay 6 h,Reflection 3 > Final essay > Essay draft > Exam 2
+overlap_05,overlap,grade-heavy,0.7999999999999999,1.0,1.0,Final essay 6 h,Reflection 3 > Essay draft > Final essay > Exam 2
+tradeoff_01,tradeoff,original,0.8999999999999998,1.0,1.0,none,Essay draft > Homework 6 > Research paper > Final essay > Quiz 6
+tradeoff_01,tradeoff,equal,0.6,1.0,1.0,none,Homework 6 > Research paper > Essay draft > Final essay > Quiz 6
+tradeoff_01,tradeoff,deadline-heavy,0.8999999999999998,1.0,1.0,none,Essay draft > Homework 6 > Research paper > Final essay > Quiz 6
+tradeoff_01,tradeoff,grade-heavy,0.7,1.0,1.0,none,Research paper > Homework 6 > Essay draft > Final essay > Quiz 6
+tradeoff_02,tradeoff,original,0.49999999999999994,0.6666666666666666,1.0,none,Group presentation > Primary source analysis > Homework 6 > Homework 7 > Essay draft
+tradeoff_02,tradeoff,equal,0.19999999999999998,0.3333333333333333,1.0,none,Group presentation > Primary source analysis > Homework 7 > Homework 6 > Essay draft
+tradeoff_02,tradeoff,deadline-heavy,0.8999999999999998,0.6666666666666666,1.0,none,Group presentation > Homework 6 > Primary source analysis > Essay draft > Homework 7
+tradeoff_02,tradeoff,grade-heavy,0.19999999999999998,0.3333333333333333,1.0,none,Group presentation > Primary source analysis > Homework 7 > Homework 6 > Essay draft
+tradeoff_03,tradeoff,original,0.6,1.0,1.0,Homework 7 2 h; Quiz 6 1 h,Midterm > Map quiz > Exam 2 > Homework 7 > Quiz 6
+tradeoff_03,tradeoff,equal,0.6,1.0,1.0,Homework 7 2 h; Quiz 6 1 h,Midterm > Map quiz > Exam 2 > Homework 7 > Quiz 6
+tradeoff_03,tradeoff,deadline-heavy,0.8999999999999998,1.0,1.0,Homework 7 2 h; Quiz 6 1 h,Map quiz > Exam 2 > Midterm > Homework 7 > Quiz 6
+tradeoff_03,tradeoff,grade-heavy,0.7,1.0,1.0,Homework 7 2 h; Quiz 6 1 h,Midterm > Exam 2 > Map quiz > Homework 7 > Quiz 6
+tradeoff_04,tradeoff,original,0.8207826816681234,0.6666666666666666,1.0,Final exam 11 h; Essay draft 8 h; Homework 7 2 h,Final exam > Group presentation > Final exam > Essay draft > Homework 7
+tradeoff_04,tradeoff,equal,0.9746794344808963,0.6666666666666666,0.62,Group presentation 11 h; Essay draft 8 h; Homework 7 2 h,Final exam > Final exam > Group presentation > Essay draft > Homework 7
+tradeoff_04,tradeoff,deadline-heavy,0.46169025843831935,1.0,0.55,Group presentation 7.5 h; Final exam 11.5 h; Homework 7 2 h,Final exam > Essay draft > Group presentation > Final exam > Homework 7
+tradeoff_04,tradeoff,grade-heavy,0.8207826816681234,0.6666666666666666,1.0,Final exam 11 h; Essay draft 8 h; Homework 7 2 h,Final exam > Group presentation > Final exam > Essay draft > Homework 7
+tradeoff_05,tradeoff,original,0.7,0.6666666666666666,1.0,none,Reading response > Final exam > Map quiz > Quiz 6 > Homework 7
+tradeoff_05,tradeoff,equal,0.6,0.6666666666666666,0.85,none,Reading response > Final exam > Quiz 6 > Map quiz > Homework 7
+tradeoff_05,tradeoff,deadline-heavy,0.49999999999999994,0.6666666666666666,1.0,none,Reading response > Map quiz > Final exam > Quiz 6 > Homework 7
+tradeoff_05,tradeoff,grade-heavy,0.9999999999999999,1.0,1.0,none,Reading response > Final exam > Homework 7 > Map quiz > Quiz 6

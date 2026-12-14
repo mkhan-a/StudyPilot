@@ -1,0 +1,19 @@
+{
+  "semester_start": "2025-08-26",
+  "class_day": 1,
+  "items": [
+    {"title": "Unit 1 Exam", "due_date": "2025-09-16", "weight": 6, "case": "plain", "note": "4 lecture exams + final = 30%, so 6% each"},
+    {"title": "Unit 2 Exam", "due_date": "2025-10-07", "weight": 6, "case": "plain", "note": "Written 10/7"},
+    {"title": "Unit 3 Exam", "due_date": "2025-10-23", "weight": 6, "case": "plain"},
+    {"title": "Unit 4 Exam", "due_date": "2025-11-11", "weight": 6, "case": "plain"},
+    {"title": "1st Lab Journal", "due_date": "2025-10-14", "weight": 5, "case": "plain"},
+    {"title": "Lab Practical 1", "due_date": "2025-10-14", "weight": 15, "case": "plain", "note": "2 lab practicals = 30%"},
+    {"title": "Optional Report", "due_date": "2025-12-02", "weight": 2.5, "case": "plain", "note": "Also described as worth 100 pts"},
+    {"title": "Final Lab Journal", "due_date": "2025-12-02", "weight": 5, "case": "plain"},
+    {"title": "Insect Collection", "due_date": "2025-12-02", "weight": 10, "case": "plain"},
+    {"title": "Lab Practical 2", "due_date": "2025-12-02", "weight": 15, "case": "plain"},
+    {"title": "Final Exam", "due_date": "2025-12-11", "weight": 6, "case": "ambiguous", "note": "Policy section says time set by the college final exam schedule; schedule says Thu Dec 11"},
+    {"title": "Connect Online assignments", "due_date": null, "weight": 15, "case": "ambiguous", "note": "Weekly; due dates only in Connect"},
+    {"title": "Weekly lecture quizzes", "due_date": null, "weight": 2.5, "case": "ambiguous", "note": "In class each week, no dates"}
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "group": "overlap",
+  "today": "2026-11-16",
+  "availability": {
+    "weekly_hours": {
+      "Mon": 3,
+      "Tue": 2,
+      "Wed": 2,
+      "Thu": 2,
+      "Fri": 2,
+      "Sat": 2,
+      "Sun": 2
+    },
+    "daily_cap": 4
+  },
+  "tasks": [
+    {
+      "id": "a",
+      "course": "STAT",
+      "title": "Homework 6",
+      "type": "assignment",
+      "due_date": "2026-11-21",
+      "weight": 7,
+      "est_hours": 7,
+      "difficulty": 2
+    },
+    {
+      "id": "b",
+      "course": "PSYC",
+      "title": "Reflection 3",
+      "type": "assignment",
+      "due_date": "2026-11-21",
+      "weight": 11,
+      "est_hours": 8,
+      "difficulty": 4
+    },
+    {
+      "id": "c",
+      "course": "BIO",
+      "title": "Lab Report 4",
+      "type": "assignment",
+      "due_date": "2026-11-21",
+      "weight": 7,
+      "est_hours": 5,
+      "difficulty": 4
+    },
+    {
+      "id": "d",
+      "course": "PSYC",
+      "title": "Final exam",
+      "type": "exam",
+      "due_date": "2026-11-28",
+      "weight": 24,
+      "est_hours": 9,
+      "difficulty": 4
+    }
+  ],
+  "expected_rank": [
+    "Reflection 3",
+    "Homework 6",
+    "Lab Report 4",
+    "Final exam"
+  ]
+}

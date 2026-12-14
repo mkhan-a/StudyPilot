@@ -1,0 +1,11 @@
+{
+  "scenario": "normal_05",
+  "message": "New assignment: Problem Set 9 for CHEM due Friday, about 3 hours",
+  "expected": [
+    {
+      "kind": "new_task",
+      "date": "2026-11-20",
+      "hours": 3
+    }
+  ]
+}

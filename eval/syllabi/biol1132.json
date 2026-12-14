@@ -1,0 +1,19 @@
+{
+  "semester_start": "2025-01-13",
+  "class_day": 3,
+  "items": [
+    {"title": "Lab Assignment 1", "due_date": "2025-01-30", "weight": 4, "case": "relative", "note": "Listed the week of 2025-01-23, but 'due at the beginning of the next lab period'. 10 of 250 points"},
+    {"title": "Lab Assignment 2", "due_date": "2025-02-06", "weight": 4, "case": "relative", "note": "Listed the week of 2025-01-30, but 'due at the beginning of the next lab period'. 10 of 250 points"},
+    {"title": "Lab Assignment 3", "due_date": "2025-02-13", "weight": 4, "case": "relative", "note": "Listed the week of 2025-02-06, but 'due at the beginning of the next lab period'. 10 of 250 points"},
+    {"title": "Lab Assignment 4", "due_date": "2025-02-20", "weight": 4, "case": "relative", "note": "Listed the week of 2025-02-13, but 'due at the beginning of the next lab period'. 10 of 250 points; points cell blank in the table"},
+    {"title": "Lab Assignment 5", "due_date": "2025-03-06", "weight": 4, "case": "relative", "note": "Listed the week of 2025-02-20, but 'due at the beginning of the next lab period'. 10 of 250 points"},
+    {"title": "Lab Assignment 6", "due_date": "2025-03-20", "weight": 4, "case": "relative", "note": "Listed the week of 2025-03-06, but 'due at the beginning of the next lab period'. 10 of 250 points"},
+    {"title": "Lab Assignment 7", "due_date": "2025-03-27", "weight": 4, "case": "relative", "note": "Listed the week of 2025-03-20, but 'due at the beginning of the next lab period'. 10 of 250 points"},
+    {"title": "Lab Assignment 8", "due_date": "2025-04-03", "weight": 4, "case": "relative", "note": "Listed the week of 2025-03-27, but 'due at the beginning of the next lab period'. 10 of 250 points"},
+    {"title": "Lab Assignment 9", "due_date": "2025-04-10", "weight": 4, "case": "relative", "note": "Listed the week of 2025-04-03, but 'due at the beginning of the next lab period'. 10 of 250 points"},
+    {"title": "Lab Assignment 10", "due_date": "2025-04-17", "weight": 4, "case": "relative", "note": "Listed the week of 2025-04-10, but 'due at the beginning of the next lab period'. 10 of 250 points"},
+    {"title": "Lab Exam 1", "due_date": "2025-02-27", "weight": 20, "case": "ambiguous", "note": "Grading matrix calls it 'Midterm Exam'; 50 of 250"},
+    {"title": "Lab Exam 2", "due_date": "2025-04-17", "weight": 20, "case": "ambiguous", "note": "Grading matrix calls it 'Final Exam'; 50 of 250"},
+    {"title": "Student Presentation", "due_date": "2025-04-24", "weight": 20, "case": "table", "note": "50 of 250 points"}
+  ]
+}

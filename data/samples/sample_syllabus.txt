@@ -1,0 +1,48 @@
+COSC 462 - Generative AI and Large Language Models
+Fall 2026 (sample syllabus for the StudyPilot demo; instructor and contact details removed)
+
+Course dates: 08/24/2026 - 12/14/2026
+Meets: Monday and Wednesday, 4:30 PM - 7:10 PM
+
+Course description
+An introduction to generative AI and large language models: how models such as GPT work,
+prompt engineering, fine-tuning, evaluation, and responsible AI. The course goes from basic
+language modeling to transformer architectures, and ends with a mini generative AI application.
+
+Course assessments
+Assessment            Percentage   Notes
+Quiz                  10%          Attendance, in-class work and interaction
+Homework              30%          Individual homework (HW1-HW5)
+Paper Presentation    10%          Read a research paper and present it
+Exam                  25%          Midterm
+Final project         25%          Project proposal, code implementation, project report
+                                   and project presentation
+
+Grading scale: A >= 93, A- >= 90, B+ >= 87, B >= 83, B- >= 80, C+ >= 77, C >= 70, D+ >= 67,
+D >= 60, F < 60
+
+Course outline
+Week  Topic                                   Assignment
+1     Introduction to Generative AI
+2     NLP and Tokenization                    HW1 - Tokenization and text embeddings visualization
+3     Transformers and Attention
+4     Inside GPT and Modern LLMs              HW2 - Implement a small transformer from scratch (simplified)
+5     Prompt Engineering
+6     Text Generation Techniques              HW3 - Experiment with prompt engineering for text summarization
+7     Midterm                                 Midterm exam
+8     Fine-tuning and Parameter-efficient     HW4 - Fine-tune a small open-source model (e.g., DistilGPT2)
+      Adaptation
+9     Frameworks for LLM Apps                 Project Proposal - one-page summary of concept and tools
+                                              for the final project
+10    Evaluation of LLMs                      Paper Presentation - select a paper from a list and prepare
+                                              to present it in class by group
+11    Applications of LLMs                    HW5 - Evaluate LLM performance and hallucination rate
+12    Students' paper presentations           Paper presentations in class
+13    Ethics, Bias, and Responsible AI
+14    Final Project Presentations             Final Project - demo or prototype presentation
+
+Notes
+Quizzes and other in-class work are given during the semester based on the lecture content,
+without announced dates.
+Homework is due at the start of class on the Monday of the week it is listed.
+Assignment instructions and rubrics are posted on Blackboard.

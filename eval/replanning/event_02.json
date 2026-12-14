@@ -1,0 +1,11 @@
+{
+  "scenario": "normal_02",
+  "message": "I did 2 hours of final essay",
+  "expected": [
+    {
+      "kind": "session_done",
+      "task": "Final essay",
+      "hours": 2
+    }
+  ]
+}

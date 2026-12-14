@@ -1,0 +1,53 @@
+{
+  "group": "normal",
+  "today": "2026-11-16",
+  "availability": {
+    "weekly_hours": {
+      "Mon": 3,
+      "Tue": 2,
+      "Wed": 2,
+      "Thu": 2,
+      "Fri": 4,
+      "Sat": 3,
+      "Sun": 2
+    },
+    "daily_cap": 4
+  },
+  "tasks": [
+    {
+      "id": "a",
+      "course": "CHEM",
+      "title": "Problem Set 8",
+      "type": "assignment",
+      "due_date": "2026-11-22",
+      "weight": 6,
+      "est_hours": 8,
+      "difficulty": 5
+    },
+    {
+      "id": "b",
+      "course": "STAT",
+      "title": "Homework 7",
+      "type": "assignment",
+      "due_date": "2026-11-24",
+      "weight": 10,
+      "est_hours": 6,
+      "difficulty": 1
+    },
+    {
+      "id": "c",
+      "course": "HIST",
+      "title": "Research paper",
+      "type": "project",
+      "due_date": "2026-11-27",
+      "weight": 15,
+      "est_hours": 9,
+      "difficulty": 4
+    }
+  ],
+  "expected_rank": [
+    "Problem Set 8",
+    "Homework 7",
+    "Research paper"
+  ]
+}

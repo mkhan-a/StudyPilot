@@ -1,0 +1,75 @@
+{
+  "group": "tradeoff",
+  "today": "2026-11-16",
+  "availability": {
+    "weekly_hours": {
+      "Mon": 1.5,
+      "Tue": 3,
+      "Wed": 3,
+      "Thu": 1.5,
+      "Fri": 1.5,
+      "Sat": 1.5,
+      "Sun": 3
+    },
+    "daily_cap": 4
+  },
+  "tasks": [
+    {
+      "id": "a",
+      "course": "STAT",
+      "title": "Homework 6",
+      "type": "assignment",
+      "due_date": "2026-11-28",
+      "weight": 10,
+      "est_hours": 2,
+      "difficulty": 4
+    },
+    {
+      "id": "b",
+      "course": "HIST",
+      "title": "Research paper",
+      "type": "project",
+      "due_date": "2026-11-29",
+      "weight": 21,
+      "est_hours": 9,
+      "difficulty": 2
+    },
+    {
+      "id": "c",
+      "course": "ENG",
+      "title": "Essay draft",
+      "type": "assignment",
+      "due_date": "2026-11-24",
+      "weight": 7,
+      "est_hours": 2,
+      "difficulty": 2
+    },
+    {
+      "id": "d",
+      "course": "ENG",
+      "title": "Final essay",
+      "type": "assignment",
+      "due_date": "2026-12-01",
+      "weight": 12,
+      "est_hours": 8,
+      "difficulty": 2
+    },
+    {
+      "id": "e",
+      "course": "BIO",
+      "title": "Quiz 6",
+      "type": "quiz",
+      "due_date": "2026-12-01",
+      "weight": 5,
+      "est_hours": 3,
+      "difficulty": 3
+    }
+  ],
+  "expected_rank": [
+    "Essay draft",
+    "Research paper",
+    "Homework 6",
+    "Final essay",
+    "Quiz 6"
+  ]
+}

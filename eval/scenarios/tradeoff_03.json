@@ -1,0 +1,75 @@
+{
+  "group": "tradeoff",
+  "today": "2026-11-16",
+  "availability": {
+    "weekly_hours": {
+      "Mon": 2,
+      "Tue": 3,
+      "Wed": 1.5,
+      "Thu": 1.5,
+      "Fri": 2,
+      "Sat": 2,
+      "Sun": 3
+    },
+    "daily_cap": 4
+  },
+  "tasks": [
+    {
+      "id": "a",
+      "course": "STAT",
+      "title": "Exam 2",
+      "type": "exam",
+      "due_date": "2026-11-29",
+      "weight": 29,
+      "est_hours": 13,
+      "difficulty": 1
+    },
+    {
+      "id": "b",
+      "course": "BIO",
+      "title": "Midterm",
+      "type": "exam",
+      "due_date": "2026-11-30",
+      "weight": 20,
+      "est_hours": 10,
+      "difficulty": 5
+    },
+    {
+      "id": "c",
+      "course": "STAT",
+      "title": "Homework 7",
+      "type": "assignment",
+      "due_date": "2026-11-30",
+      "weight": 12,
+      "est_hours": 8,
+      "difficulty": 1
+    },
+    {
+      "id": "d",
+      "course": "BIO",
+      "title": "Quiz 6",
+      "type": "quiz",
+      "due_date": "2026-11-30",
+      "weight": 2,
+      "est_hours": 1,
+      "difficulty": 2
+    },
+    {
+      "id": "e",
+      "course": "HIST",
+      "title": "Map quiz",
+      "type": "quiz",
+      "due_date": "2026-11-26",
+      "weight": 2,
+      "est_hours": 1,
+      "difficulty": 5
+    }
+  ],
+  "expected_rank": [
+    "Exam 2",
+    "Map quiz",
+    "Midterm",
+    "Homework 7",
+    "Quiz 6"
+  ]
+}

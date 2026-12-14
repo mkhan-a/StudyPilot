@@ -61,7 +61,8 @@ def apply_changes(changes: ChangeList, tasks, sessions, avail, today: date) -> l
             notes.append(f"Couldn't tell which task you meant by '{c.task_title}'.")
             continue
         if c.kind == "session_done":
-            todo = [s for s in sessions if s.task_id == task.id and s.status == "planned"]
+            todo = [s for s in sessions if s.task_id == task.id
+                    and s.status in ("planned", "in_progress")]
             hours = c.hours or (todo[0].hours if todo else 0)
             task.hours_done += hours
             for s in todo:                      # tick off sessions covered by those hours
@@ -115,3 +116,28 @@ def what_changed(old: list[Session], new: list[Session]) -> dict:
     kept = len(old_slots & new_slots) / len(old_slots) if old_slots else 1.0
     return {"tasks_changed": changed, "before": before, "after": after,
             "unchanged_share": round(kept, 2)}
+
+
+def update_progress(tasks: list[Task], sessions: list[Session]) -> list[str]:
+    """After the student ticks off sessions: a task is complete only when ALL of its
+    sessions are done. Otherwise only the ticked sessions count. Returns notes."""
+    notes = []
+    for task in tasks:
+        mine = [s for s in sessions if s.task_id == task.id]
+        if not mine:
+            continue
+        done = [s for s in mine if s.status == "done"]
+        was_done = task.done
+        task.done = len(done) == len(mine)
+        task.hours_done = task.est_hours if task.done else sum(s.hours for s in done)
+        name = f"{task.course}: {task.title}"
+        if task.done and not was_done:
+            notes.append(f"✓ {name} is complete and taken off your plan.")
+        elif not task.done:
+            if was_done:
+                notes.append(f"{name} is open again.")
+            if done or any(s.status == "in_progress" for s in mine):
+                left = sum(s.hours for s in mine if s.status != "done")
+                notes.append(f"{name}: {len(done)} of {len(mine)} sessions done, "
+                             f"{left:g} h of sessions still planned.")
+    return notes

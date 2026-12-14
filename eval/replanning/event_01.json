@@ -1,0 +1,11 @@
+{
+  "scenario": "normal_01",
+  "message": "Problem Set 8 got moved to Friday",
+  "expected": [
+    {
+      "kind": "deadline_moved",
+      "task": "Problem Set 8",
+      "date": "2026-11-20"
+    }
+  ]
+}

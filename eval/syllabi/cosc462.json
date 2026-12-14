@@ -1,0 +1,62 @@
+[
+ {
+  "title": "HW1 \u2013 Tokenization and text embeddings visualization",
+  "due_date": "2026-08-31",
+  "weight": 6,
+  "case": "table"
+ },
+ {
+  "title": "HW2: Implement a small transformer from scratch",
+  "due_date": "2026-09-14",
+  "weight": 6,
+  "case": "table"
+ },
+ {
+  "title": "HW3 \u2013 Experiment with prompt engineering for text summarization",
+  "due_date": "2026-09-28",
+  "weight": 6,
+  "case": "table"
+ },
+ {
+  "title": "Midterm",
+  "due_date": "2026-10-05",
+  "weight": 25,
+  "case": "table"
+ },
+ {
+  "title": "HW4 \u2013 Fine-tune a small open-source model",
+  "due_date": "2026-10-12",
+  "weight": 6,
+  "case": "table"
+ },
+ {
+  "title": "Project Proposal",
+  "due_date": "2026-10-19",
+  "weight": 12.5,
+  "case": "table"
+ },
+ {
+  "title": "HW5 \u2013 Evaluate LLM performance and hallucination rate",
+  "due_date": "2026-11-02",
+  "weight": 6,
+  "case": "table"
+ },
+ {
+  "title": "Paper presentation",
+  "due_date": "2026-11-09",
+  "weight": 10,
+  "case": "table"
+ },
+ {
+  "title": "Final Project",
+  "due_date": "2026-11-23",
+  "weight": 12.5,
+  "case": "table"
+ },
+ {
+  "title": "Quizzes",
+  "due_date": null,
+  "weight": 10,
+  "case": "ambiguous"
+ }
+]

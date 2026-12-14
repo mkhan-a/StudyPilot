@@ -1,0 +1,53 @@
+{
+  "group": "normal",
+  "today": "2026-11-16",
+  "availability": {
+    "weekly_hours": {
+      "Mon": 4,
+      "Tue": 2,
+      "Wed": 4,
+      "Thu": 4,
+      "Fri": 3,
+      "Sat": 3,
+      "Sun": 4
+    },
+    "daily_cap": 4
+  },
+  "tasks": [
+    {
+      "id": "a",
+      "course": "PSYC",
+      "title": "Reflection 3",
+      "type": "assignment",
+      "due_date": "2026-11-30",
+      "weight": 6,
+      "est_hours": 2,
+      "difficulty": 5
+    },
+    {
+      "id": "b",
+      "course": "CHEM",
+      "title": "Problem Set 8",
+      "type": "assignment",
+      "due_date": "2026-12-04",
+      "weight": 7,
+      "est_hours": 8,
+      "difficulty": 3
+    },
+    {
+      "id": "c",
+      "course": "HIST",
+      "title": "Map quiz",
+      "type": "quiz",
+      "due_date": "2026-11-25",
+      "weight": 5,
+      "est_hours": 2,
+      "difficulty": 1
+    }
+  ],
+  "expected_rank": [
+    "Map quiz",
+    "Reflection 3",
+    "Problem Set 8"
+  ]
+}

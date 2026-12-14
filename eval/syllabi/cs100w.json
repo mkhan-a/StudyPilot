@@ -1,0 +1,31 @@
+{
+  "semester_start": "2025-08-20",
+  "class_day": 1,
+  "items": [
+    {"title": "Syllabus Quiz", "due_date": "2025-08-31", "weight": null, "case": "relative", "note": "No grading section; 'All homework is due at 11:59pm on Sundays' (Sunday ending that week assumed)"},
+    {"title": "CV and LinkedIn profile", "due_date": "2025-09-07", "weight": null, "case": "relative", "note": "No grading section; 'All homework is due at 11:59pm on Sundays' (Sunday ending that week assumed)"},
+    {"title": "LD #1: Do you speak corporate?", "due_date": "2025-09-07", "weight": null, "case": "relative", "note": "No grading section; 'All homework is due at 11:59pm on Sundays' (Sunday ending that week assumed)"},
+    {"title": "Elevator Pitch", "due_date": "2025-09-14", "weight": null, "case": "relative", "note": "No grading section; 'All homework is due at 11:59pm on Sundays' (Sunday ending that week assumed)"},
+    {"title": "LD #2: Gendered language", "due_date": "2025-09-14", "weight": null, "case": "relative", "note": "No grading section; 'All homework is due at 11:59pm on Sundays' (Sunday ending that week assumed)"},
+    {"title": "Position, company spec, resume and cover letter drafts", "due_date": "2025-09-21", "weight": null, "case": "relative", "note": "No grading section; 'All homework is due at 11:59pm on Sundays' (Sunday ending that week assumed)"},
+    {"title": "LD #3: Failure to communicate", "due_date": "2025-09-21", "weight": null, "case": "relative", "note": "No grading section; 'All homework is due at 11:59pm on Sundays' (Sunday ending that week assumed)"},
+    {"title": "Resume and cover letter final", "due_date": "2025-09-28", "weight": null, "case": "relative", "note": "No grading section; 'All homework is due at 11:59pm on Sundays' (Sunday ending that week assumed)"},
+    {"title": "Quiz", "due_date": "2025-09-28", "weight": null, "case": "relative", "note": "No grading section; 'All homework is due at 11:59pm on Sundays' (Sunday ending that week assumed)"},
+    {"title": "TWE 1 Quiz", "due_date": "2025-09-28", "weight": null, "case": "relative", "note": "No grading section; 'All homework is due at 11:59pm on Sundays' (Sunday ending that week assumed)"},
+    {"title": "Project idea pitch", "due_date": "2025-10-05", "weight": null, "case": "relative", "note": "No grading section; 'All homework is due at 11:59pm on Sundays' (Sunday ending that week assumed)"},
+    {"title": "Group Memo", "due_date": "2025-10-12", "weight": null, "case": "relative", "note": "No grading section; 'All homework is due at 11:59pm on Sundays' (Sunday ending that week assumed)"},
+    {"title": "Group work feedback form", "due_date": "2025-10-12", "weight": null, "case": "relative", "note": "No grading section; 'All homework is due at 11:59pm on Sundays' (Sunday ending that week assumed)"},
+    {"title": "Article Break down", "due_date": "2025-10-19", "weight": null, "case": "relative", "note": "No grading section; 'All homework is due at 11:59pm on Sundays' (Sunday ending that week assumed)"},
+    {"title": "10 sources in a matrix", "due_date": "2025-10-26", "weight": null, "case": "relative", "note": "No grading section; 'All homework is due at 11:59pm on Sundays' (Sunday ending that week assumed)"},
+    {"title": "Project Rough draft", "due_date": "2025-11-02", "weight": null, "case": "relative", "note": "No grading section; 'All homework is due at 11:59pm on Sundays' (Sunday ending that week assumed)"},
+    {"title": "Full draft", "due_date": "2025-11-09", "weight": null, "case": "relative", "note": "No grading section; 'All homework is due at 11:59pm on Sundays' (Sunday ending that week assumed)"},
+    {"title": "Interview Transcript", "due_date": "2025-11-16", "weight": null, "case": "relative", "note": "No grading section; 'All homework is due at 11:59pm on Sundays' (Sunday ending that week assumed)"},
+    {"title": "Annotated Bibliography (AB) final", "due_date": "2025-11-16", "weight": null, "case": "relative", "note": "No grading section; 'All homework is due at 11:59pm on Sundays' (Sunday ending that week assumed)"},
+    {"title": "Final Report Project", "due_date": "2025-11-23", "weight": null, "case": "relative", "note": "No grading section; 'All homework is due at 11:59pm on Sundays' (Sunday ending that week assumed)"},
+    {"title": "Presentations", "due_date": "2025-11-23", "weight": null, "case": "relative", "note": "No grading section; 'All homework is due at 11:59pm on Sundays' (Sunday ending that week assumed)"},
+    {"title": "Group Feedback form", "due_date": "2025-11-23", "weight": null, "case": "relative", "note": "No grading section; 'All homework is due at 11:59pm on Sundays' (Sunday ending that week assumed)"},
+    {"title": "Interview Report Final", "due_date": "2025-12-07", "weight": null, "case": "relative", "note": "No grading section; 'All homework is due at 11:59pm on Sundays' (Sunday ending that week assumed)"},
+    {"title": "Final quiz on Canvas", "due_date": "2025-12-09", "weight": null, "case": "ambiguous", "note": "Finals week 12/8, Tuesday column"},
+    {"title": "Final Reflection", "due_date": null, "weight": null, "case": "ambiguous", "note": "'due based on the final exam schedule'"}
+  ]
+}

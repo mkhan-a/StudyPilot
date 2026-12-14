@@ -1,0 +1,53 @@
+{
+  "group": "normal",
+  "today": "2026-11-16",
+  "availability": {
+    "weekly_hours": {
+      "Mon": 2,
+      "Tue": 4,
+      "Wed": 4,
+      "Thu": 4,
+      "Fri": 2,
+      "Sat": 3,
+      "Sun": 2
+    },
+    "daily_cap": 4
+  },
+  "tasks": [
+    {
+      "id": "a",
+      "course": "STAT",
+      "title": "Homework 6",
+      "type": "assignment",
+      "due_date": "2026-12-03",
+      "weight": 5,
+      "est_hours": 3,
+      "difficulty": 1
+    },
+    {
+      "id": "b",
+      "course": "ENG",
+      "title": "Final essay",
+      "type": "assignment",
+      "due_date": "2026-11-25",
+      "weight": 9,
+      "est_hours": 5,
+      "difficulty": 2
+    },
+    {
+      "id": "c",
+      "course": "BIO",
+      "title": "Lab Report 4",
+      "type": "assignment",
+      "due_date": "2026-11-24",
+      "weight": 9,
+      "est_hours": 6,
+      "difficulty": 2
+    }
+  ],
+  "expected_rank": [
+    "Lab Report 4",
+    "Final essay",
+    "Homework 6"
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "scenario": "tradeoff_02",
+  "message": "I did 2 hours of group presentation",
+  "expected": [
+    {
+      "kind": "session_done",
+      "task": "Group presentation",
+      "hours": 2
+    }
+  ]
+}

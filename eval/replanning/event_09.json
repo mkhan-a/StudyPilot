@@ -1,0 +1,13 @@
+{
+  "scenario": "tradeoff_04",
+  "message": "skipped my group presentation session yesterday, and I'm busy Saturday",
+  "expected": [
+    {
+      "kind": "session_missed",
+      "task": "Group presentation"
+    },
+    {
+      "kind": "availability_changed"
+    }
+  ]
+}

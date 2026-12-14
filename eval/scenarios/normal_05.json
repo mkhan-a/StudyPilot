@@ -1,0 +1,53 @@
+{
+  "group": "normal",
+  "today": "2026-11-16",
+  "availability": {
+    "weekly_hours": {
+      "Mon": 4,
+      "Tue": 3,
+      "Wed": 2,
+      "Thu": 3,
+      "Fri": 3,
+      "Sat": 2,
+      "Sun": 4
+    },
+    "daily_cap": 4
+  },
+  "tasks": [
+    {
+      "id": "a",
+      "course": "CHEM",
+      "title": "Final exam",
+      "type": "exam",
+      "due_date": "2026-11-23",
+      "weight": 21,
+      "est_hours": 10,
+      "difficulty": 4
+    },
+    {
+      "id": "b",
+      "course": "PSYC",
+      "title": "Reflection 3",
+      "type": "assignment",
+      "due_date": "2026-11-23",
+      "weight": 5,
+      "est_hours": 7,
+      "difficulty": 3
+    },
+    {
+      "id": "c",
+      "course": "HIST",
+      "title": "Map quiz",
+      "type": "quiz",
+      "due_date": "2026-12-05",
+      "weight": 4,
+      "est_hours": 3,
+      "difficulty": 4
+    }
+  ],
+  "expected_rank": [
+    "Final exam",
+    "Reflection 3",
+    "Map quiz"
+  ]
+}

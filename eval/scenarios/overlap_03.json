@@ -1,0 +1,64 @@
+{
+  "group": "overlap",
+  "today": "2026-11-16",
+  "availability": {
+    "weekly_hours": {
+      "Mon": 2,
+      "Tue": 2,
+      "Wed": 3,
+      "Thu": 3,
+      "Fri": 3,
+      "Sat": 3,
+      "Sun": 3
+    },
+    "daily_cap": 4
+  },
+  "tasks": [
+    {
+      "id": "a",
+      "course": "ENG",
+      "title": "Essay draft",
+      "type": "assignment",
+      "due_date": "2026-11-21",
+      "weight": 5,
+      "est_hours": 2,
+      "difficulty": 1
+    },
+    {
+      "id": "b",
+      "course": "HIST",
+      "title": "Map quiz",
+      "type": "quiz",
+      "due_date": "2026-11-21",
+      "weight": 3,
+      "est_hours": 3,
+      "difficulty": 1
+    },
+    {
+      "id": "c",
+      "course": "STAT",
+      "title": "Exam 2",
+      "type": "exam",
+      "due_date": "2026-11-21",
+      "weight": 29,
+      "est_hours": 8,
+      "difficulty": 1
+    },
+    {
+      "id": "d",
+      "course": "BIO",
+      "title": "Lab Report 4",
+      "type": "assignment",
+      "due_date": "2026-11-23",
+      "weight": 11,
+      "est_hours": 3,
+      "difficulty": 3
+    }
+  ],
+  "expected_rank": [
+    "Exam 2",
+    "Essay draft",
+    "Map quiz",
+    "Lab Report 4"
+  ]
+}

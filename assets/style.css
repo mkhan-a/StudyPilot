@@ -1,0 +1,51 @@
+/* StudyPilot: custom styles, loaded by app.py.
+   Streamlit's config.toml can't do these, so they live here.
+
+   1. Sidebar menu:
+   - no radio circles
+   - the page you are on: light blue
+   - the page under the mouse: blue with white text */
+
+section[data-testid="stSidebar"] [data-testid="stElementContainer"]:has([data-testid="stRadio"]),
+section[data-testid="stSidebar"] [data-testid="stRadio"],
+section[data-testid="stSidebar"] [role="radiogroup"],
+section[data-testid="stSidebar"] [role="radiogroup"]>div {
+    width: 100% !important;
+}
+
+section[data-testid="stSidebar"] label[data-testid="stRadioOption"] {
+    display: flex;
+    width: 100%;
+    box-sizing: border-box;
+    /* full-width rows */
+    padding: 0.45rem 0.75rem;
+    border-radius: 0.5rem;
+    cursor: pointer;
+}
+
+section[data-testid="stSidebar"] label[data-testid="stRadioOption"]>div>div:first-child {
+    display: none;
+    /* hide the circle */
+}
+
+section[data-testid="stSidebar"] label[data-testid="stRadioOption"][data-selected="true"] {
+    background: #dbeafe;
+    font-weight: 600;
+    /* the page you are on */
+}
+
+section[data-testid="stSidebar"] label[data-testid="stRadioOption"]:hover {
+    background: #1d4ed8;
+    /* the page under the mouse */
+}
+
+section[data-testid="stSidebar"] label[data-testid="stRadioOption"]:hover p {
+    color: #ffffff;
+}
+
+/* 2. Courses page: the dash between the two "Class time" boxes,
+      centered and lined up with the boxes. */
+.class-time-dash {
+    text-align: center;
+    padding-bottom: 1.45rem;
+}
