@@ -1,4 +1,4 @@
-"""The priority score from the proposal: 0.40U + 0.25W + 0.20D + 0.15E."""
+#The priority score from the proposal: 0.40U + 0.25W + 0.20D + 0.15E.
 from datetime import date, timedelta
 
 from core.models import Availability, Task
