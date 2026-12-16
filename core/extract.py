@@ -1,4 +1,4 @@
-"""Syllabus -> list of Tasks. The AI reads; plain code checks."""
+#Syllabus -> list of Tasks. The AI reads; plain code checks.
 import pdfplumber
 
 from core.llm import ask_json
@@ -52,9 +52,8 @@ EXAMPLE ANSWER:
 (Problem sets 3 and 4 are left out because the syllabus gives no dates for them.)
 """
 
-
+#Text of every page, plus every table turned into 'cell | cell | cell' lines.
 def read_pdf(file) -> str:
-    """Text of every page, plus every table turned into 'cell | cell | cell' lines."""
     parts = []
     with pdfplumber.open(file) as pdf:
         for page in pdf.pages:
@@ -83,14 +82,14 @@ def extract_tasks(course: str, syllabus: str, semester_start, difficulty: int = 
         checked = verify_task(item.model_dump(), syllabus, semester_start, class_day)
         weight, flags = item.weight, checked["flags"]
         if weight is None and item.points and total:
-            weight = round(item.points / total * 100, 2)      # e.g. 50 of 500 points = 10%
+            weight = round(item.points / total * 100, 2)      
             how = "" if result.total_points else ", total added up from the items found"
             flags.append(f"Weight worked out from points ({item.points:g} of {total:g}{how}); "
                          "please check")
         if item.category and item.category_weight is not None and (
                 weight is None or weight == item.category_weight):
             n = in_category[item.category.strip().lower()]
-            weight = round(item.category_weight / n, 2)       # e.g. Homework 30% / 5 = 6%
+            weight = round(item.category_weight / n, 2)       
             if n > 1:
                 flags.append(f"Weight split from the category ({item.category} "
                              f"{item.category_weight:g}% / {n} items); please check")
