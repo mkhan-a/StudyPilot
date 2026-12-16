@@ -1,8 +1,5 @@
-"""Simple user accounts and saved study plans: one JSON file per user. Plain code, no AI.
+#"""Simple user accounts and saved study plans: one JSON file per user. 
 
-Passwords are never stored. Only a salted hash is kept (PBKDF2), so the file
-can't be read back into the password.
-"""
 import hashlib
 import json
 import re
@@ -22,9 +19,8 @@ def _file(username: str) -> Path:
 def _hash(password: str, salt: str) -> str:
     return hashlib.pbkdf2_hmac("sha256", password.encode(), bytes.fromhex(salt), 200_000).hex()
 
-
+#Make a new account. Returns an error message, or None if it worked."
 def create_account(username: str, password: str) -> str | None:
-    """Make a new account. Returns an error message, or None if it worked."""
     if not re.fullmatch(r"[A-Za-z0-9_.-]{3,30}", username):
         return "Usernames are 3-30 letters, numbers, dots, dashes or underscores."
     if len(password) < 6:
@@ -44,9 +40,8 @@ def check_login(username: str, password: str) -> bool:
     stored = json.loads(_file(username).read_text())["password"]
     return secrets.compare_digest(_hash(password, stored["salt"]), stored["hash"])
 
-
+#Replace the password after checking the current one. Returns an error message, or None.
 def change_password(username: str, current: str, new: str) -> str | None:
-    """Replace the password after checking the current one. Returns an error message, or None."""
     if not check_login(username, current):
         return "Your current password is wrong."
     if len(new) < 6:
@@ -57,14 +52,12 @@ def change_password(username: str, current: str, new: str) -> str | None:
     _file(username).write_text(json.dumps(data))
     return None
 
-
+#Delete the account and its saved plan for good.
 def delete_account(username: str) -> None:
-    """Delete the account and its saved plan for good."""
     _file(username).unlink(missing_ok=True)
 
-
+#Write the student's tasks, sessions, schedule, free time and classes to their file.
 def save_plan(username: str, ss) -> None:
-    """Write the student's tasks, sessions, schedule, free time and classes to their file."""
     data = json.loads(_file(username).read_text())
     data["plan"] = {
         "tasks": [t.model_dump(mode="json") for t in ss.tasks],
@@ -79,9 +72,8 @@ def save_plan(username: str, ss) -> None:
     }
     _file(username).write_text(json.dumps(data))
 
-
+#Put a saved plan back into the app's memory (st.session_state).
 def load_plan(username: str, ss) -> None:
-    """Put a saved plan back into the app's memory (st.session_state)."""
     plan = json.loads(_file(username).read_text())["plan"]
     if not plan:
         return                                   # new account: nothing saved yet
