@@ -146,7 +146,7 @@ python -m eval.eval_plans
 
 ## 4. Deployed application
 
-**https://studypilot-3i8vswfhui4fxyq3zdpqsn.streamlit.app/**
+In FinalReport
 
 No installation or account is needed. If the app shows "This app has gone to sleep", click the button to wake it; it takes about a minute.
 
