@@ -1,4 +1,4 @@
-"""Free-text progress updates -> structured changes (AI) -> applied by plain code."""
+#Free-text progress updates; Applied by AI
 import difflib
 from datetime import date, datetime
 
@@ -30,17 +30,16 @@ def to_date(words: str | None, today: date) -> date | None:
     except (ValueError, OverflowError):
         return None
 
-
+#Find the task the student meant, even if they shortened or misspelled it."
 def match_task(title: str | None, tasks: list[Task]) -> Task | None:
-    """Find the task the student meant, even if they shortened or misspelled it."""
     if not title:
         return None
     wanted = title.lower().strip()
-    # 1. Short names: "bio" is inside "BIO Biology Midterm" (course + title).
+    # Short names: "bio" is inside "BIO Biology Midterm" (course + title).
     inside = [t for t in tasks if wanted in f"{t.course} {t.title}".lower()]
     if len(inside) == 1:
         return inside[0]
-    # 2. Otherwise the closest spelling: "lab 3" -> "lab report 3".
+    # Otherwise the closest spelling: "lab 3" -> "lab report 3".
     names = {t.title.lower(): t for t in tasks}
     best = difflib.get_close_matches(wanted, list(names), n=1, cutoff=0.5)
     return names[best[0]] if best else None
@@ -51,9 +50,8 @@ def parse_update(message: str, tasks: list[Task], today: date) -> ChangeList:
     return ask_json(SYSTEM, f"Today is {today:%A, %B %d, %Y}.\nTasks: {titles}\n"
                             f"Student's message: {message}", ChangeList)
 
-
+#Changes the data in place. Returns plain-language notes for the student."
 def apply_changes(changes: ChangeList, tasks, sessions, avail, today: date) -> list[str]:
-    """Changes the data in place. Returns plain-language notes for the student."""
     notes = []
     for c in changes.changes:
         task = match_task(c.task_title, tasks)
@@ -117,10 +115,9 @@ def what_changed(old: list[Session], new: list[Session]) -> dict:
     return {"tasks_changed": changed, "before": before, "after": after,
             "unchanged_share": round(kept, 2)}
 
-
+#After the student ticks off sessions: a task is complete only when all of its
+#  sessions are done. Otherwise only the ticked sessions count. Returns notes.
 def update_progress(tasks: list[Task], sessions: list[Session]) -> list[str]:
-    """After the student ticks off sessions: a task is complete only when ALL of its
-    sessions are done. Otherwise only the ticked sessions count. Returns notes."""
     notes = []
     for task in tasks:
         mine = [s for s in sessions if s.task_id == task.id]
