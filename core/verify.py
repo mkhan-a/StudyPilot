@@ -1,4 +1,4 @@
-"""Checks the AI's extracted tasks against the syllabus text. Plain code: no AI."""
+#Checks the AI's extracted tasks against the syllabus text. No AI
 import re
 from datetime import date, datetime, timedelta
 
