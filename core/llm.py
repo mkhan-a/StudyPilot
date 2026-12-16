@@ -1,4 +1,4 @@
-"""The ONLY file that talks to the AI. Every AI step in the app goes through here."""
+#Only file that talks to AI
 import json
 import os
 import time
@@ -17,9 +17,9 @@ def _get_client():
     global _client
     if _client is None:
         import anthropic
-        key = os.getenv("ANTHROPIC_API_KEY")    # from .env on your computer
+        key = os.getenv("ANTHROPIC_API_KEY")    
         if not key:
-            import streamlit as st              # from Secrets when deployed
+            import streamlit as st             
             key = st.secrets["ANTHROPIC_API_KEY"]
         _client = anthropic.Anthropic(api_key=key)
     return _client
