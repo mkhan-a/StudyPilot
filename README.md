@@ -212,6 +212,8 @@ Scanned syllabi are not supported:
 Privacy: 
 Syllabus text is sent to the Anthropic API for processing. Students should avoid uploading documents containing personal information.
 
+Cost: Every syllabus extraction, session plan and progress update is a separate paid request to the Anthropic API, so the cost of running StudyPilot grows as students add more syllabi and as more accounts are created. Longer syllabi use more tokens and cost more to read. In testing, 40 AI requests used about 107,000 input and 69,000 output tokens. Supporting many users would also need paid hosting and a database, adding to the cost.
+
 Limited evaluation data:
  The evaluation used a relatively small dataset: 10 syllabi, 20 test students, 10 replanning messages, and 27 planning tasks. The test cases were labeled by one person who also designed the rules, and the AI evaluations were only run once or twice. The original syllabus PDFs were not included in the repository, so the extraction evaluation cannot be fully reproduced without them.
 ## Evaluation summary
