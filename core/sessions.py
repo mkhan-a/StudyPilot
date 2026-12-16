@@ -1,4 +1,4 @@
-"""Task -> concrete study sessions (AI), plus short explanations of the ranking (AI)."""
+#Task:  concrete study sessions (AI), plus short explanations of the ranking (AI).
 import re
 
 from core.llm import ask, ask_json
@@ -47,9 +47,8 @@ Example (take-home essay, 8 hours total):
  {"activity": "Write the full first draft", "hours": 3},
  {"activity": "Revise, proofread and submit", "hours": 1.5}]}"""
 
-
+#If the AI fails, split the work into plain 1.5-hour blocks.
 def fallback_sessions(task: Task, block: float = 1.5) -> list[Session]:
-    """If the AI fails, split the work into plain 1.5-hour blocks."""
     sessions, left, n = [], task.hours_left, 1
     while left > 0:
         hours = min(block, left)
@@ -120,14 +119,11 @@ PLANS = {
 
 
 def has_any(text: str, words: list[str]) -> bool:
-    """True if any of the words or phrases appears as whole words: "lab" is found in
-    "Lab 4" but not in "syllabus", and "script" would not match "description"."""
     padded = " " + " ".join(re.findall(r"[a-z]+|[0-9]+", text.lower())) + " "   # "HW1" -> "hw 1"
     return any(f" {w} " in padded for w in words)
 
-
+    #'presentation', 'written', 'coding', 'art', or None
 def task_kind(task: Task) -> str | None:
-    """'presentation', 'written', 'coding', 'art', or None (e.g. exams: the AI decides)."""
     title = task.title
     course_code = (re.findall(r"[a-z]+", task.course.lower()) or [""])[0]   # "COSC 462" -> "cosc"
     if has_any(title, PRESENTATION_WORDS):
@@ -176,10 +172,7 @@ def plan_sessions(task: Task, context: str = "") -> list[Session]:
         return fallback_sessions(task)
     return fit_to_hours(task, items)
 
-
 def fit_to_hours(task: Task, items) -> list[Session]:
-    """The student's hours are a limit, not a target: keep the AI's hours if they fit,
-    shrink them only if they go over. Hours are counted in quarter hours (0.25)."""
     scale = min(1.0, task.hours_left / sum(p.hours for p in items))
     exact = [p.hours * scale * 4 for p in items]          # in quarter hours
     quarters = [int(e) for e in exact]                     # round each one down...
@@ -202,9 +195,8 @@ def fit_to_hours(task: Task, items) -> list[Session]:
         return fallback_sessions(task)
     return sessions
 
-
+#1 sentence explaining task's rank using only computed factors
 def explain_priority(task: Task, f: dict) -> str:
-    """One friendly sentence explaining a task's rank, using ONLY the computed factors."""
     facts = (f"Task: {task.title} ({task.course}). Urgency {f['U']:.2f}, "
              f"grade weight {f['W']:.2f}, difficulty {f['D']:.2f}, "
              f"effort pressure {f['E']:.2f}. At risk: {f['at_risk']}. "
