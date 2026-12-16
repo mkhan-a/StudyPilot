@@ -29,7 +29,7 @@ def resolve_date(due_text: str, semester_start: date,
         return None, ["No date in the syllabus (e.g. a pop quiz). It won't be scheduled "
                       "until you add a date"]
 
-    # Non specific dates like "Week 9 Thursday" or "Thursday of week 9"
+    # Non specific dates 
     week = re.search(r"week\s*(\d+)", text)
     if week:
         monday = semester_start - timedelta(days=semester_start.weekday())
@@ -48,7 +48,7 @@ def resolve_date(due_text: str, semester_start: date,
         flags.append("Ambiguous date (month/day or day/month?); please confirm")
 
     try:
-        # The semester start supplies the year when the syllabus leaves it out
+        # The semester start is the year when the syllabus leaves it out
         parsed = dateparser.parse(due_text, fuzzy=True,
                                   default=datetime(semester_start.year, 1, 1)).date()
     except (ValueError, OverflowError):
@@ -125,7 +125,6 @@ MAX_HOURS = [("in class", 1), ("participation", 1), ("attendance", 1),
              ("feedback form", 1), ("peer review", 2),
              ("reflection", 2), ("lab assignment", 3), ("lab journal", 3)]
 # Big graded work is never capped, even if a small-task word is in the title
-# (e.g. "Lab Exam 1", "Historical Impact Reflection Paper", "Final Reflection").
 BIG_WORDS = {"exam", "midterm", "final", "practical", "project", "paper", "thesis",
              "portfolio"}
 
@@ -141,8 +140,8 @@ def cap_estimate(title: str, hours: float) -> tuple[float, list[str]]:
                            "this kind of task should take outside class. Please check"]
     return hours, []
 
-#If the weights add up to more than 100%, a group weight (such as
-#"Homework 30%") was probably copied onto every item. Flag them all.
+#If the weights add up to more than 100%, a group weight 
+#was probably copied onto every item. Flag them all.
 def check_weight_total(tasks) -> None:
     total = sum(t.weight or 0 for t in tasks)
     if total > 100.5:
@@ -170,8 +169,8 @@ def same_item(a, b) -> bool:
     return core_a <= all_words(b) or core_b <= all_words(a)
 
 #If weights add > 100, look for a category weight the AI copied multi times. If there are subtasks
-#, share the weight. Ex. task: 'Final Proj' 25% & subtask:'Project Proposal' 25%. Share the weight
-# so the weight for each is 12.5% and flags it
+#, share the weight and flag it Share the weight and flag it 
+
 def share_copied_weights(tasks) -> None:
     if sum(t.weight or 0 for t in tasks) <= 100.5:
         return
@@ -191,8 +190,7 @@ def share_copied_weights(tasks) -> None:
                 done.add(id(g))
 
 #A task with no weight whose title or details contain a weighted task's main name is
-#probably a step of that task: 'Presentation - select a paper' and 'Paper
-#Presentation', or 'Project Proposal ... for final project' and 'Final Project'.
+#probably a step of that task
 def flag_possible_parts(tasks) -> None:
     for t in tasks:
         if t.weight is not None:
