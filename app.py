@@ -270,7 +270,9 @@ if page == "2. Tasks":
         st.info("No tasks yet. Add a syllabus on the Courses page.")
     else:
         st.write("Check every row, fix anything wrong, then press **Confirm tasks**. "
-                 "Rows with flags need your attention.")
+                 "Rows with flags need your attention. In **Details**, add anything the "
+                 "syllabus doesn't say about how a task is done (for example, that "
+                 "homework is a Colab notebook plus a report); session plans follow it.")
         table = pd.DataFrame([{
             "course": t.course, "title": t.title, "type": t.type, "due_date": t.due_date,
             "weight": t.weight, "est_hours": t.est_hours, "difficulty": t.difficulty,
@@ -282,7 +284,11 @@ if page == "2. Tasks":
                 "weight": st.column_config.NumberColumn("Weight (%)", min_value=0, max_value=100),
                 "est_hours": st.column_config.NumberColumn("Hours needed", min_value=0.5, step=0.5),
                 "difficulty": st.column_config.NumberColumn("Difficulty", min_value=1, max_value=5),
-                "details": st.column_config.TextColumn("What the syllabus says", width="large"),
+                "details": st.column_config.TextColumn(
+                    "Details", width="large",
+                    help="What the syllabus says. Add anything it leaves out, e.g. \"Colab "
+                         "notebook on the professor's GitHub + short report\": the AI uses "
+                         "this when planning study sessions."),
                 "flags": st.column_config.TextColumn("Flags", disabled=True)})
         if centered_button("Confirm tasks", type="primary"):
             rows = edited.to_dict("records")
@@ -308,9 +314,10 @@ if page == "2. Tasks":
                 difficulty=int(value(r, "difficulty", 3)),
                 details=str(value(r, "details", "")),
                 confirmed=True) for r in rows]
-            # Keep sessions of tasks that still exist with the same hours needed.
-            before = {t.id: t.est_hours for t in old.values()}
-            now = {t.id: t.est_hours for t in ss.tasks}
+            # Keep sessions of tasks that still exist with the same hours and details;
+            # a task whose hours or details changed gets new sessions on the Plan page.
+            before = {t.id: (t.est_hours, t.details) for t in old.values()}
+            now = {t.id: (t.est_hours, t.details) for t in ss.tasks}
             ss.sessions = [s for s in ss.sessions
                            if s.task_id in now and now[s.task_id] == before.get(s.task_id)]
             ss.placed = []

@@ -1,0 +1,297 @@
+version,syllabus,title,expected_kind,kind,kind_correct,expected_cap,cap,cap_outcome
+old (Dec 7),amst485,Proposal (first version),written,none,False,,,correctly not capped
+new,amst485,Proposal (first version),written,written,True,,,correctly not capped
+old (Dec 7),amst485,Proposal (final version),written,none,False,,,correctly not capped
+new,amst485,Proposal (final version),written,written,True,,,correctly not capped
+old (Dec 7),amst485,Annotated Bibliography,written,none,False,,,correctly not capped
+new,amst485,Annotated Bibliography,written,written,True,,,correctly not capped
+old (Dec 7),amst485,Senior Thesis: first ten pages,written,none,False,,,correctly not capped
+new,amst485,Senior Thesis: first ten pages,written,written,True,,,correctly not capped
+old (Dec 7),amst485,Senior Thesis: finished research paper,written,written,True,,,correctly not capped
+new,amst485,Senior Thesis: finished research paper,written,written,True,,,correctly not capped
+old (Dec 7),amst485,Revised Senior Thesis,written,none,False,,,correctly not capped
+new,amst485,Revised Senior Thesis,written,written,True,,,correctly not capped
+old (Dec 7),amst485,Departmental Symposium presentation,presentation,none,False,,,correctly not capped
+new,amst485,Departmental Symposium presentation,presentation,presentation,True,,,correctly not capped
+old (Dec 7),biol1132,Lab Assignment 1,none,none,True,3.0,,missed cap
+new,biol1132,Lab Assignment 1,none,none,True,3.0,3.0,correctly capped
+old (Dec 7),biol1132,Lab Assignment 2,none,none,True,3.0,,missed cap
+new,biol1132,Lab Assignment 2,none,none,True,3.0,3.0,correctly capped
+old (Dec 7),biol1132,Lab Assignment 3,none,none,True,3.0,,missed cap
+new,biol1132,Lab Assignment 3,none,none,True,3.0,3.0,correctly capped
+old (Dec 7),biol1132,Lab Assignment 4,none,none,True,3.0,,missed cap
+new,biol1132,Lab Assignment 4,none,none,True,3.0,3.0,correctly capped
+old (Dec 7),biol1132,Lab Assignment 5,none,none,True,3.0,,missed cap
+new,biol1132,Lab Assignment 5,none,none,True,3.0,3.0,correctly capped
+old (Dec 7),biol1132,Lab Assignment 6,none,none,True,3.0,,missed cap
+new,biol1132,Lab Assignment 6,none,none,True,3.0,3.0,correctly capped
+old (Dec 7),biol1132,Lab Assignment 7,none,none,True,3.0,,missed cap
+new,biol1132,Lab Assignment 7,none,none,True,3.0,3.0,correctly capped
+old (Dec 7),biol1132,Lab Assignment 8,none,none,True,3.0,,missed cap
+new,biol1132,Lab Assignment 8,none,none,True,3.0,3.0,correctly capped
+old (Dec 7),biol1132,Lab Assignment 9,none,none,True,3.0,,missed cap
+new,biol1132,Lab Assignment 9,none,none,True,3.0,3.0,correctly capped
+old (Dec 7),biol1132,Lab Assignment 10,none,none,True,3.0,,missed cap
+new,biol1132,Lab Assignment 10,none,none,True,3.0,3.0,correctly capped
+old (Dec 7),biol1132,Lab Exam 1,none,none,True,,,correctly not capped
+new,biol1132,Lab Exam 1,none,none,True,,,correctly not capped
+old (Dec 7),biol1132,Lab Exam 2,none,none,True,,,correctly not capped
+new,biol1132,Lab Exam 2,none,none,True,,,correctly not capped
+old (Dec 7),biol1132,Student Presentation,presentation,none,False,,,correctly not capped
+new,biol1132,Student Presentation,presentation,presentation,True,,,correctly not capped
+old (Dec 7),biol1408,Unit 1 Exam,none,none,True,,,correctly not capped
+new,biol1408,Unit 1 Exam,none,none,True,,,correctly not capped
+old (Dec 7),biol1408,Unit 2 Exam,none,none,True,,,correctly not capped
+new,biol1408,Unit 2 Exam,none,none,True,,,correctly not capped
+old (Dec 7),biol1408,Unit 3 Exam,none,none,True,,,correctly not capped
+new,biol1408,Unit 3 Exam,none,none,True,,,correctly not capped
+old (Dec 7),biol1408,Unit 4 Exam,none,none,True,,,correctly not capped
+new,biol1408,Unit 4 Exam,none,none,True,,,correctly not capped
+old (Dec 7),biol1408,1st Lab Journal,written,none,False,3.0,,missed cap
+new,biol1408,1st Lab Journal,written,written,True,3.0,3.0,correctly capped
+old (Dec 7),biol1408,Lab Practical 1,none,none,True,,,correctly not capped
+new,biol1408,Lab Practical 1,none,none,True,,,correctly not capped
+old (Dec 7),biol1408,Optional Report,written,written,True,,,correctly not capped
+new,biol1408,Optional Report,written,written,True,,,correctly not capped
+old (Dec 7),biol1408,Final Lab Journal,written,none,False,3.0,,missed cap
+new,biol1408,Final Lab Journal,written,written,True,3.0,,missed cap
+old (Dec 7),biol1408,Insect Collection,none,none,True,,,correctly not capped
+new,biol1408,Insect Collection,none,none,True,,,correctly not capped
+old (Dec 7),biol1408,Lab Practical 2,none,none,True,,,correctly not capped
+new,biol1408,Lab Practical 2,none,none,True,,,correctly not capped
+old (Dec 7),biol1408,Final Exam,none,none,True,,,correctly not capped
+new,biol1408,Final Exam,none,none,True,,,correctly not capped
+old (Dec 7),biol1408,Connect Online assignments,none,none,True,,,correctly not capped
+new,biol1408,Connect Online assignments,none,none,True,,,correctly not capped
+old (Dec 7),biol1408,Weekly lecture quizzes,none,none,True,,,correctly not capped
+new,biol1408,Weekly lecture quizzes,none,none,True,,,correctly not capped
+old (Dec 7),cosc462,HW1 – Tokenization and text embeddings visualization,coding,none,False,,,correctly not capped
+new,cosc462,HW1 – Tokenization and text embeddings visualization,coding,coding,True,,,correctly not capped
+old (Dec 7),cosc462,HW2: Implement a small transformer from scratch,coding,none,False,,,correctly not capped
+new,cosc462,HW2: Implement a small transformer from scratch,coding,coding,True,,,correctly not capped
+old (Dec 7),cosc462,HW3 – Experiment with prompt engineering for text summarization,coding,none,False,,,correctly not capped
+new,cosc462,HW3 – Experiment with prompt engineering for text summarization,coding,coding,True,,,correctly not capped
+old (Dec 7),cosc462,Midterm,none,none,True,,,correctly not capped
+new,cosc462,Midterm,none,none,True,,,correctly not capped
+old (Dec 7),cosc462,HW4 – Fine-tune a small open-source model,coding,none,False,,,correctly not capped
+new,cosc462,HW4 – Fine-tune a small open-source model,coding,coding,True,,,correctly not capped
+old (Dec 7),cosc462,Project Proposal,written,none,False,,,correctly not capped
+new,cosc462,Project Proposal,written,written,True,,,correctly not capped
+old (Dec 7),cosc462,HW5 – Evaluate LLM performance and hallucination rate,coding,none,False,,,correctly not capped
+new,cosc462,HW5 – Evaluate LLM performance and hallucination rate,coding,coding,True,,,correctly not capped
+old (Dec 7),cosc462,Paper presentation,presentation,written,False,,,correctly not capped
+new,cosc462,Paper presentation,presentation,presentation,True,,,correctly not capped
+old (Dec 7),cosc462,Final Project,coding,none,False,,,correctly not capped
+new,cosc462,Final Project,coding,coding,True,,,correctly not capped
+old (Dec 7),cosc462,Quizzes,none,none,True,,,correctly not capped
+new,cosc462,Quizzes,none,none,True,,,correctly not capped
+old (Dec 7),cs100w,Syllabus Quiz,none,none,True,,,correctly not capped
+new,cs100w,Syllabus Quiz,none,none,True,,,correctly not capped
+old (Dec 7),cs100w,CV and LinkedIn profile,written,none,False,,,correctly not capped
+new,cs100w,CV and LinkedIn profile,written,none,False,,,correctly not capped
+old (Dec 7),cs100w,LD #1: Do you speak corporate?,written,none,False,,,correctly not capped
+new,cs100w,LD #1: Do you speak corporate?,written,none,False,,,correctly not capped
+old (Dec 7),cs100w,Elevator Pitch,presentation,none,False,,,correctly not capped
+new,cs100w,Elevator Pitch,presentation,presentation,True,,,correctly not capped
+old (Dec 7),cs100w,LD #2: Gendered language,written,none,False,,,correctly not capped
+new,cs100w,LD #2: Gendered language,written,none,False,,,correctly not capped
+old (Dec 7),cs100w,"Position, company spec, resume and cover letter drafts",written,none,False,,,correctly not capped
+new,cs100w,"Position, company spec, resume and cover letter drafts",written,written,True,,,correctly not capped
+old (Dec 7),cs100w,LD #3: Failure to communicate,written,none,False,,,correctly not capped
+new,cs100w,LD #3: Failure to communicate,written,none,False,,,correctly not capped
+old (Dec 7),cs100w,Resume and cover letter final,written,none,False,,,correctly not capped
+new,cs100w,Resume and cover letter final,written,written,True,,,correctly not capped
+old (Dec 7),cs100w,Quiz,none,none,True,,,correctly not capped
+new,cs100w,Quiz,none,none,True,,,correctly not capped
+old (Dec 7),cs100w,TWE 1 Quiz,none,none,True,,,correctly not capped
+new,cs100w,TWE 1 Quiz,none,none,True,,,correctly not capped
+old (Dec 7),cs100w,Project idea pitch,presentation,none,False,,,correctly not capped
+new,cs100w,Project idea pitch,presentation,presentation,True,,,correctly not capped
+old (Dec 7),cs100w,Group Memo,written,none,False,,,correctly not capped
+new,cs100w,Group Memo,written,written,True,,,correctly not capped
+old (Dec 7),cs100w,Group work feedback form,none,none,True,1.0,,missed cap
+new,cs100w,Group work feedback form,none,none,True,1.0,1.0,correctly capped
+old (Dec 7),cs100w,Article Break down,written,none,False,,,correctly not capped
+new,cs100w,Article Break down,written,none,False,,,correctly not capped
+old (Dec 7),cs100w,10 sources in a matrix,written,none,False,,,correctly not capped
+new,cs100w,10 sources in a matrix,written,none,False,,,correctly not capped
+old (Dec 7),cs100w,Project Rough draft,written,none,False,,,correctly not capped
+new,cs100w,Project Rough draft,written,written,True,,,correctly not capped
+old (Dec 7),cs100w,Full draft,written,none,False,,,correctly not capped
+new,cs100w,Full draft,written,written,True,,,correctly not capped
+old (Dec 7),cs100w,Interview Transcript,written,none,False,,,correctly not capped
+new,cs100w,Interview Transcript,written,none,False,,,correctly not capped
+old (Dec 7),cs100w,Annotated Bibliography (AB) final,written,none,False,,,correctly not capped
+new,cs100w,Annotated Bibliography (AB) final,written,written,True,,,correctly not capped
+old (Dec 7),cs100w,Final Report Project,written,written,True,,,correctly not capped
+new,cs100w,Final Report Project,written,written,True,,,correctly not capped
+old (Dec 7),cs100w,Presentations,presentation,none,False,,,correctly not capped
+new,cs100w,Presentations,presentation,presentation,True,,,correctly not capped
+old (Dec 7),cs100w,Group Feedback form,none,none,True,1.0,,missed cap
+new,cs100w,Group Feedback form,none,none,True,1.0,1.0,correctly capped
+old (Dec 7),cs100w,Interview Report Final,written,written,True,,,correctly not capped
+new,cs100w,Interview Report Final,written,written,True,,,correctly not capped
+old (Dec 7),cs100w,Final quiz on Canvas,none,none,True,,,correctly not capped
+new,cs100w,Final quiz on Canvas,none,none,True,,,correctly not capped
+old (Dec 7),cs100w,Final Reflection,written,written,True,2.0,2.0,correctly capped
+new,cs100w,Final Reflection,written,written,True,2.0,,missed cap
+old (Dec 7),geo2200l,Course Orientation Quiz,none,none,True,,,correctly not capped
+new,geo2200l,Course Orientation Quiz,none,none,True,,,correctly not capped
+old (Dec 7),geo2200l,Scales of Weather and Climate (P1.7),none,none,True,,,correctly not capped
+new,geo2200l,Scales of Weather and Climate (P1.7),none,none,True,,,correctly not capped
+old (Dec 7),geo2200l,"Module 1, Part 1: Climatology Basics",none,none,True,,,correctly not capped
+new,geo2200l,"Module 1, Part 1: Climatology Basics",none,none,True,,,correctly not capped
+old (Dec 7),geo2200l,Climate Study (P2.11),none,none,True,,,correctly not capped
+new,geo2200l,Climate Study (P2.11),none,none,True,,,correctly not capped
+old (Dec 7),geo2200l,"Module 1, Part 2: Regional Climate Drivers",none,none,True,,,correctly not capped
+new,geo2200l,"Module 1, Part 2: Regional Climate Drivers",none,none,True,,,correctly not capped
+old (Dec 7),geo2200l,"Module 1, Part 3: Local Weather Stories",none,none,True,,,correctly not capped
+new,geo2200l,"Module 1, Part 3: Local Weather Stories",none,none,True,,,correctly not capped
+old (Dec 7),geo2200l,"Module 2, Part 1: Earth's Meteorological Monsters",none,none,True,,,correctly not capped
+new,geo2200l,"Module 2, Part 1: Earth's Meteorological Monsters",none,none,True,,,correctly not capped
+old (Dec 7),geo2200l,"Module 2, Part 2: Hurricane Anatomy",none,none,True,,,correctly not capped
+new,geo2200l,"Module 2, Part 2: Hurricane Anatomy",none,none,True,,,correctly not capped
+old (Dec 7),geo2200l,"Module 2, Part 3: Putting Hurricanes on the Map",none,none,True,,,correctly not capped
+new,geo2200l,"Module 2, Part 3: Putting Hurricanes on the Map",none,none,True,,,correctly not capped
+old (Dec 7),geo2200l,"Module 3, Part 1: Rising Concerns Over Rising Sea Levels",none,none,True,,,correctly not capped
+new,geo2200l,"Module 3, Part 1: Rising Concerns Over Rising Sea Levels",none,none,True,,,correctly not capped
+old (Dec 7),geo2200l,"Module 3, Part 2: Temperature: A Global Trendsetter",none,none,True,,,correctly not capped
+new,geo2200l,"Module 3, Part 2: Temperature: A Global Trendsetter",none,none,True,,,correctly not capped
+old (Dec 7),geo2200l,"Module 3, Part 3: Warm With a Chance of Melting",none,none,True,,,correctly not capped
+new,geo2200l,"Module 3, Part 3: Warm With a Chance of Melting",none,none,True,,,correctly not capped
+old (Dec 7),geo2200l,"Module 4, Part 1: Finding Coral's Ideal Environment",none,none,True,,,correctly not capped
+new,geo2200l,"Module 4, Part 1: Finding Coral's Ideal Environment",none,none,True,,,correctly not capped
+old (Dec 7),geo2200l,"Module 4, Part 2: Factors That Impact Coral Health",none,none,True,,,correctly not capped
+new,geo2200l,"Module 4, Part 2: Factors That Impact Coral Health",none,none,True,,,correctly not capped
+old (Dec 7),geo2200l,"Module 4, Part 3: Predict Bleaching",none,none,True,,,correctly not capped
+new,geo2200l,"Module 4, Part 3: Predict Bleaching",none,none,True,,,correctly not capped
+old (Dec 7),geo2200l,"Module 5, Part 1: Worldwide Water Distribution",none,none,True,,,correctly not capped
+new,geo2200l,"Module 5, Part 1: Worldwide Water Distribution",none,none,True,,,correctly not capped
+old (Dec 7),geo2200l,"Module 5, Part 2: Normal Climate Patterns",none,none,True,,,correctly not capped
+new,geo2200l,"Module 5, Part 2: Normal Climate Patterns",none,none,True,,,correctly not capped
+old (Dec 7),geo2200l,"Module 5, Part 3: Maps That Describe Climate",none,none,True,,,correctly not capped
+new,geo2200l,"Module 5, Part 3: Maps That Describe Climate",none,none,True,,,correctly not capped
+old (Dec 7),geo2200l,Extra Credit Assignment: Talking About the Weather,none,none,True,,,correctly not capped
+new,geo2200l,Extra Credit Assignment: Talking About the Weather,none,none,True,,,correctly not capped
+old (Dec 7),hist2620,Primary Source Analysis 1,written,none,False,,,correctly not capped
+new,hist2620,Primary Source Analysis 1,written,written,True,,,correctly not capped
+old (Dec 7),hist2620,Chapter Quiz 1,none,none,True,,,correctly not capped
+new,hist2620,Chapter Quiz 1,none,none,True,,,correctly not capped
+old (Dec 7),hist2620,Primary Source Analysis 2,written,none,False,,,correctly not capped
+new,hist2620,Primary Source Analysis 2,written,written,True,,,correctly not capped
+old (Dec 7),hist2620,Chapter Quiz 2,none,none,True,,,correctly not capped
+new,hist2620,Chapter Quiz 2,none,none,True,,,correctly not capped
+old (Dec 7),hist2620,Primary Source Analysis 3,written,none,False,,,correctly not capped
+new,hist2620,Primary Source Analysis 3,written,written,True,,,correctly not capped
+old (Dec 7),hist2620,Chapter Quiz 3,none,none,True,,,correctly not capped
+new,hist2620,Chapter Quiz 3,none,none,True,,,correctly not capped
+old (Dec 7),hist2620,Primary Source Analysis 4,written,none,False,,,correctly not capped
+new,hist2620,Primary Source Analysis 4,written,written,True,,,correctly not capped
+old (Dec 7),hist2620,Chapter Quiz 4,none,none,True,,,correctly not capped
+new,hist2620,Chapter Quiz 4,none,none,True,,,correctly not capped
+old (Dec 7),hist2620,Primary Source Analysis 5,written,none,False,,,correctly not capped
+new,hist2620,Primary Source Analysis 5,written,written,True,,,correctly not capped
+old (Dec 7),hist2620,Chapter Quiz 5,none,none,True,,,correctly not capped
+new,hist2620,Chapter Quiz 5,none,none,True,,,correctly not capped
+old (Dec 7),hist2620,Primary Source Analysis 6,written,none,False,,,correctly not capped
+new,hist2620,Primary Source Analysis 6,written,written,True,,,correctly not capped
+old (Dec 7),hist2620,Chapter Quiz 6,none,none,True,,,correctly not capped
+new,hist2620,Chapter Quiz 6,none,none,True,,,correctly not capped
+old (Dec 7),hist2620,Primary Source Analysis 7,written,none,False,,,correctly not capped
+new,hist2620,Primary Source Analysis 7,written,written,True,,,correctly not capped
+old (Dec 7),hist2620,Chapter Quiz 7,none,none,True,,,correctly not capped
+new,hist2620,Chapter Quiz 7,none,none,True,,,correctly not capped
+old (Dec 7),hist2620,Primary Source Analysis 8,written,none,False,,,correctly not capped
+new,hist2620,Primary Source Analysis 8,written,written,True,,,correctly not capped
+old (Dec 7),hist2620,Chapter Quiz 8,none,none,True,,,correctly not capped
+new,hist2620,Chapter Quiz 8,none,none,True,,,correctly not capped
+old (Dec 7),hist2620,Primary Source Analysis 9,written,none,False,,,correctly not capped
+new,hist2620,Primary Source Analysis 9,written,written,True,,,correctly not capped
+old (Dec 7),hist2620,Chapter Quiz 9,none,none,True,,,correctly not capped
+new,hist2620,Chapter Quiz 9,none,none,True,,,correctly not capped
+old (Dec 7),hist2620,Primary Source Analysis 10,written,none,False,,,correctly not capped
+new,hist2620,Primary Source Analysis 10,written,written,True,,,correctly not capped
+old (Dec 7),hist2620,Chapter Quiz 10,none,none,True,,,correctly not capped
+new,hist2620,Chapter Quiz 10,none,none,True,,,correctly not capped
+old (Dec 7),hist2620,Primary Source Analysis 11,written,none,False,,,correctly not capped
+new,hist2620,Primary Source Analysis 11,written,written,True,,,correctly not capped
+old (Dec 7),hist2620,Chapter Quiz 11,none,none,True,,,correctly not capped
+new,hist2620,Chapter Quiz 11,none,none,True,,,correctly not capped
+old (Dec 7),hist2620,Primary Source Analysis 12,written,none,False,,,correctly not capped
+new,hist2620,Primary Source Analysis 12,written,written,True,,,correctly not capped
+old (Dec 7),hist2620,Chapter Quiz 12,none,none,True,,,correctly not capped
+new,hist2620,Chapter Quiz 12,none,none,True,,,correctly not capped
+old (Dec 7),hist2620,Primary Source Analysis 13,written,none,False,,,correctly not capped
+new,hist2620,Primary Source Analysis 13,written,written,True,,,correctly not capped
+old (Dec 7),hist2620,Chapter Quiz 13,none,none,True,,,correctly not capped
+new,hist2620,Chapter Quiz 13,none,none,True,,,correctly not capped
+old (Dec 7),hist2620,Primary Source Analysis 14,written,none,False,,,correctly not capped
+new,hist2620,Primary Source Analysis 14,written,written,True,,,correctly not capped
+old (Dec 7),hist2620,Chapter Quiz 14,none,none,True,,,correctly not capped
+new,hist2620,Chapter Quiz 14,none,none,True,,,correctly not capped
+old (Dec 7),hist2620,Primary Source Analysis 15,written,none,False,,,correctly not capped
+new,hist2620,Primary Source Analysis 15,written,written,True,,,correctly not capped
+old (Dec 7),hist2620,Chapter Quiz 15,none,none,True,,,correctly not capped
+new,hist2620,Chapter Quiz 15,none,none,True,,,correctly not capped
+old (Dec 7),hist2620,Exam 1,none,none,True,,,correctly not capped
+new,hist2620,Exam 1,none,none,True,,,correctly not capped
+old (Dec 7),hist2620,Signature Assignment,written,none,False,,,correctly not capped
+new,hist2620,Signature Assignment,written,none,False,,,correctly not capped
+old (Dec 7),hist2620,Exam 2,none,none,True,,,correctly not capped
+new,hist2620,Exam 2,none,none,True,,,correctly not capped
+old (Dec 7),hist2620,Historical Impact Reflection Paper,written,written,True,,2.0,wrongly capped
+new,hist2620,Historical Impact Reflection Paper,written,written,True,,,correctly not capped
+old (Dec 7),hist2620,Exam 3,none,none,True,,,correctly not capped
+new,hist2620,Exam 3,none,none,True,,,correctly not capped
+old (Dec 7),hist490,Project Site Description,written,none,False,,,correctly not capped
+new,hist490,Project Site Description,written,none,False,,,correctly not capped
+old (Dec 7),hist490,Secondary Source Report,written,written,True,,,correctly not capped
+new,hist490,Secondary Source Report,written,written,True,,,correctly not capped
+old (Dec 7),hist490,Primary Source Report,written,written,True,,,correctly not capped
+new,hist490,Primary Source Report,written,written,True,,,correctly not capped
+old (Dec 7),hist490,Image Analysis or Scientific Data Analysis,written,none,False,,,correctly not capped
+new,hist490,Image Analysis or Scientific Data Analysis,written,written,True,,,correctly not capped
+old (Dec 7),hist490,Oral Interview or Video Story,art,none,False,,,correctly not capped
+new,hist490,Oral Interview or Video Story,art,art,True,,,correctly not capped
+old (Dec 7),hist490,Paper Outline,written,written,True,,,correctly not capped
+new,hist490,Paper Outline,written,written,True,,,correctly not capped
+old (Dec 7),hist490,Introduction and Conclusion,written,none,False,,,correctly not capped
+new,hist490,Introduction and Conclusion,written,none,False,,,correctly not capped
+old (Dec 7),hist490,Paper Draft,written,written,True,,,correctly not capped
+new,hist490,Paper Draft,written,written,True,,,correctly not capped
+old (Dec 7),hist490,Final Paper,written,written,True,,,correctly not capped
+new,hist490,Final Paper,written,written,True,,,correctly not capped
+old (Dec 7),hist490,In-Class Participation and On-Line Reader's Responses,none,none,True,,1.0,wrongly capped
+new,hist490,In-Class Participation and On-Line Reader's Responses,none,none,True,,1.0,wrongly capped
+old (Dec 7),hist4990,Attendance and participation,none,none,True,1.0,1.0,correctly capped
+new,hist4990,Attendance and participation,none,none,True,1.0,1.0,correctly capped
+old (Dec 7),hist4990,Project proposal and outline,written,none,False,,,correctly not capped
+new,hist4990,Project proposal and outline,written,written,True,,,correctly not capped
+old (Dec 7),hist4990,First draft,written,none,False,,,correctly not capped
+new,hist4990,First draft,written,written,True,,,correctly not capped
+old (Dec 7),hist4990,Peer review,written,none,False,2.0,,missed cap
+new,hist4990,Peer review,written,none,False,2.0,2.0,correctly capped
+old (Dec 7),hist4990,Final draft,written,none,False,,,correctly not capped
+new,hist4990,Final draft,written,written,True,,,correctly not capped
+old (Dec 7),psyc447,In-Class Activity 1,none,none,True,1.0,1.0,correctly capped
+new,psyc447,In-Class Activity 1,none,none,True,1.0,1.0,correctly capped
+old (Dec 7),psyc447,Dialogue Reflection 1,written,written,True,2.0,2.0,correctly capped
+new,psyc447,Dialogue Reflection 1,written,written,True,2.0,2.0,correctly capped
+old (Dec 7),psyc447,In-Class Activity 2,none,none,True,1.0,1.0,correctly capped
+new,psyc447,In-Class Activity 2,none,none,True,1.0,1.0,correctly capped
+old (Dec 7),psyc447,Dialogue Reflection 2,written,written,True,2.0,2.0,correctly capped
+new,psyc447,Dialogue Reflection 2,written,written,True,2.0,2.0,correctly capped
+old (Dec 7),psyc447,In-Class Activity 3,none,none,True,1.0,1.0,correctly capped
+new,psyc447,In-Class Activity 3,none,none,True,1.0,1.0,correctly capped
+old (Dec 7),psyc447,Dialogue Reflection 3,written,written,True,2.0,2.0,correctly capped
+new,psyc447,Dialogue Reflection 3,written,written,True,2.0,2.0,correctly capped
+old (Dec 7),psyc447,In-Class Activity 4,none,none,True,1.0,1.0,correctly capped
+new,psyc447,In-Class Activity 4,none,none,True,1.0,1.0,correctly capped
+old (Dec 7),psyc447,Dialogue Reflection 4,written,written,True,2.0,2.0,correctly capped
+new,psyc447,Dialogue Reflection 4,written,written,True,2.0,2.0,correctly capped
+old (Dec 7),psyc447,In-Class Activity 5,none,none,True,1.0,1.0,correctly capped
+new,psyc447,In-Class Activity 5,none,none,True,1.0,1.0,correctly capped
+old (Dec 7),psyc447,Dialogue Reflection 5,written,written,True,2.0,2.0,correctly capped
+new,psyc447,Dialogue Reflection 5,written,written,True,2.0,2.0,correctly capped
+old (Dec 7),psyc447,Final Essay Exam,written,written,True,,,correctly not capped
+new,psyc447,Final Essay Exam,written,written,True,,,correctly not capped

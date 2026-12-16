@@ -1,73 +1,29 @@
-/* StudyPilot: custom styles, loaded by app.py.
-   Streamlit's config.toml can't do these, so they live here.
-
-   1. Sidebar menu:
-   - no radio circles
-   - the page you are on: light blue
-   - the page under the mouse: blue with white text */
-
 section[data-testid="stSidebar"] [data-testid="stElementContainer"]:has([data-testid="stRadio"]),
 section[data-testid="stSidebar"] [data-testid="stRadio"],
 section[data-testid="stSidebar"] [role="radiogroup"],
-section[data-testid="stSidebar"] [role="radiogroup"]>div {
-    width: 100% !important;
-}
-
+section[data-testid="stSidebar"] [role="radiogroup"] > div { width: 100% !important; }
 section[data-testid="stSidebar"] label[data-testid="stRadioOption"] {
-    display: flex;
-    width: 100%;
-    box-sizing: border-box;
-    /* full-width rows */
-    padding: 0.45rem 0.75rem;
-    border-radius: 0.5rem;
-    cursor: pointer;
+    display: flex; width: 100%; box-sizing: border-box;   /* full-width rows */
+    padding: 0.45rem 0.75rem; border-radius: 0.5rem; cursor: pointer;
 }
-
-section[data-testid="stSidebar"] label[data-testid="stRadioOption"]>div>div:first-child {
-    display: none;
-    /* hide the circle */
+section[data-testid="stSidebar"] label[data-testid="stRadioOption"] > div > div:first-child {
+    display: none;                                   /* hide the circle */
 }
-
 section[data-testid="stSidebar"] label[data-testid="stRadioOption"][data-selected="true"] {
-    background: #dbeafe;
-    font-weight: 600;
-    /* the page you are on */
+    background: #dbeafe; font-weight: 600;           /* the page you are on */
 }
-
 section[data-testid="stSidebar"] label[data-testid="stRadioOption"]:hover {
-    background: #1d4ed8;
-    /* the page under the mouse */
+    background: #1d4ed8;                             /* the page under the mouse */
 }
-
-section[data-testid="stSidebar"] label[data-testid="stRadioOption"]:hover p {
-    color: #ffffff;
-}
+section[data-testid="stSidebar"] label[data-testid="stRadioOption"]:hover p { color: #ffffff; }
 
 /* 2. Courses page: the dash between the two "Class time" boxes,
       centered and lined up with the boxes. */
-.class-time-dash {
-    text-align: center;
-    padding-bottom: 1.45rem;
-}
+.class-time-dash { text-align: center; padding-bottom: 1.45rem; }
 
 /* 3. Courses page: the AI notice under Extract tasks, plain text, no box. */
-.ai-notice {
-    text-align: center;
-    font-style: italic;
-    color: #800020;
-}
-
-/* burgundy */
+.ai-notice { text-align: center; font-style: italic; color: #800020; }   /* burgundy */
 
 /* 4. Account page: the Delete my account button, burgundy. */
-.st-key-delete_account button {
-    background: #800020;
-    border-color: #800020;
-    color: #ffffff;
-}
-
-.st-key-delete_account button:hover {
-    background: #5c0017;
-    border-color: #5c0017;
-    color: #ffffff;
-}
+.st-key-delete_account button { background: #800020; border-color: #800020; color: #ffffff; }
+.st-key-delete_account button:hover { background: #5c0017; border-color: #5c0017; color: #ffffff; }
