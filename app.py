@@ -1,4 +1,4 @@
-"""StudyPilot: the screens. Run with:  streamlit run app.py"""
+#StudyPilot: the screens. Run with:  streamlit run app.py
 import uuid
 from datetime import date, datetime, time
 from pathlib import Path
@@ -17,22 +17,18 @@ from core.updates import apply_changes, parse_update, update_progress, what_chan
 
 st.set_page_config(page_title="StudyPilot", page_icon=":mortar_board:", layout="wide")
 
-# ---- Memory: Streamlit reruns this whole file on every click, so we keep
-# ---- everything the app must remember in st.session_state.
+# Memory: Streamlit reruns this whole file on every click
 ss = st.session_state
 ss.setdefault("tasks", [])
 ss.setdefault("sessions", [])
 ss.setdefault("placed", [])
 ss.setdefault("unscheduled", [])
 ss.setdefault("avail", Availability(weekly_hours={d: 4.0 for d in WEEKDAYS}))
-ss.setdefault("classes", {})   # course -> {"days": ["Mon", "Wed"], "times": {"Mon": {"start": time, "end": time}, ...}}
-# The class-time inputs on the Courses page (set here so the example button can fill them in).
+ss.setdefault("classes", {})   
 ss.setdefault("class_days", ["Mon"])
 ss.setdefault("same_time", True)
 ss.setdefault("start_all", time(10, 0))
 ss.setdefault("end_all", time(11, 15))
-# Streamlit forgets a widget's value on runs where the widget isn't drawn (another page,
-# or the Log in / Account page). Writing each value back keeps it for when you return.
 for key in [k for k in ss.keys() if k in ("class_days", "same_time", "course_name")
             or k.startswith(("start_", "end_"))]:
     ss[key] = ss[key]
@@ -42,27 +38,23 @@ ss.setdefault("show_login", False)   # True while the Log in page is open
 ss.setdefault("show_account", False) # True while the Account page is open
 
 
-# ---- Course colors: each course gets its own color everywhere in the app.
+# Course colors: each course gets its own color everywhere in the app.
 # (name for st.markdown badges, light background for table rows)
 COLORS = [("blue", "#dbeafe"), ("green", "#dcfce7"), ("orange", "#ffedd5"),
           ("violet", "#ede9fe"), ("red", "#fee2e2"), ("gray", "#e5e7eb")]
 
-
+#Courses in alphabetical order take the colors in turn
 def course_color(course: str) -> tuple[str, str]:
-    """Courses in alphabetical order take the colors in turn, so a course
-    keeps its color as long as the same courses are loaded."""
     courses = sorted({t.course for t in ss.tasks})
     i = courses.index(course) if course in courses else len(courses)
     return COLORS[i % len(COLORS)]
 
-
+#
 def badge(course: str) -> str:
-    """A colored label for st.markdown, e.g. ':blue-background[PSYC 447]'."""
     return f":{course_color(course)[0]}-background[{course}]"
 
-
+#Color each table row by its course. courses[i] is the course of row i.
 def tint(df: pd.DataFrame, courses: list[str]):
-    """Color each table row by its course. courses[i] is the course of row i."""
     def row_style(row):
         i = df.index.get_loc(row.name)
         color = course_color(courses[i])[1] if i < len(courses) else ""
@@ -70,31 +62,27 @@ def tint(df: pd.DataFrame, courses: list[str]):
     numbers = df.select_dtypes("number").columns          # show 1.5, not 1.500000
     return df.style.apply(row_style, axis=1).format("{:g}", subset=numbers, na_rep="")
 
-
+#What time is each class
 def class_hours() -> dict[str, float]:
-    """Hours spent in class on each weekday, from every course's class times."""
     per_day = {d: 0.0 for d in WEEKDAYS}
     for c in ss.classes.values():
-        for d, t in c["times"].items():             # each day can have its own times
+        for d, t in c["times"].items():            
             length = (datetime.combine(date.today(), t["end"])
                       - datetime.combine(date.today(), t["start"])).total_seconds() / 3600
             per_day[d] += max(0.0, length)          # an end time before the start counts as 0
     return per_day
 
-
+#What scheduler can use aka Student's free hours 
 def study_time():
-    """The student's free hours with class time taken out: what the scheduler may use."""
     return without_classes(ss.avail, class_hours())
 
-
+# The extract/confirm buttons
 def centered_button(label: str, **kwargs) -> bool:
-    """A main button in the middle third of the page (Extract tasks, the Confirm buttons)."""
     _, mid, _ = st.columns([1, 1, 1])
     return mid.button(label, width="stretch", **kwargs)
 
-
+#Example course to test app
 def load_example():
-    """Fill in a made-up example course so a new visitor can try the app right away."""
     with open(Path(__file__).parent / "data" / "samples" / "sample_syllabus.txt") as f:
         ss.syllabus_text = f.read()
     ss.course_name = "COSC 462"
@@ -106,38 +94,33 @@ def load_example():
 st.title("StudyPilot", icon=":material/school:")
 st.caption("Upload a syllabus, confirm your tasks, set your free time, get a study plan.")
 
-# "Hi <name>!" at the top of the sidebar: click it to open your account page.
+# "Hi <name>!" at the top of the sidebar
 if ss.user:
     st.sidebar.button(f"**Hi {ss.user}!**", icon=":material/account_circle:", type="tertiary",
                       help="Your account: change your password or delete the account",
                       on_click=lambda: ss.update(show_account=True))
 today = st.sidebar.date_input("Today's date", date.today(), format="MM/DD/YYYY")   # change it to demo any day
 
-# Navigation in the sidebar: only the chosen page is drawn on each run.
-# A button can send the student to the next page: it saves the page name in
-# ss.go_to and reruns the app; the menu then switches here, before it is drawn.
+# Navigation in the sidebar
 if "go_to" in ss:
     ss.page = ss.pop("go_to")
 page = st.sidebar.radio("Go to", ["1. Courses", "2. Tasks", "3. Free time",
                                   "4. Plan", "5. Progress"], key="page",
                         on_change=lambda: ss.update(show_login=False, show_account=False))   # leave those pages
-# The app's custom styles (sidebar menu, class-time dash, AI notice, Delete button): see assets/style.css.
 css = Path(__file__).parent / "assets" / "style.css"
 st.markdown(f"<style>{css.read_text()}</style>", unsafe_allow_html=True)
 st.sidebar.divider()
 if "flash" in ss:                        # a message saved before switching pages
     st.success(ss.pop("flash"))
 
-# ---- Log in / Log out (optional), at the bottom of the sidebar. Anyone can use the app without an account;
-# ---- logging in only saves the plan so it's still there next time.
+#  Log in / Log out 
 if ss.user:
     if st.sidebar.button("Log out"):
         save_plan(ss.user, ss)
-        for key in list(ss.keys()):             # forget everything in this browser tab
+        for key in list(ss.keys()):          
             del ss[key]
         st.rerun()
 else:
-    # Just a button here; the form itself opens in the main area (below).
     st.sidebar.button("Log in", on_click=lambda: ss.update(show_login=True))
 
 # ---- Log in / Create account page: shown instead of the current page after "Log in".
@@ -153,7 +136,7 @@ if ss.show_login and not ss.user:
             if st.form_submit_button("Log in", type="primary"):
                 if check_login(name, password):
                     ss.user, ss.show_login = name.lower(), False
-                    load_plan(ss.user, ss)      # bring back the saved plan (if it has one)
+                    load_plan(ss.user, ss)      # bring back the saved plan 
                     st.rerun()
                 st.error("Wrong username or password.")
     with signup_tab:
@@ -170,7 +153,7 @@ if ss.show_login and not ss.user:
     st.button("Continue without an account", on_click=lambda: ss.update(show_login=False))
     st.stop()                                    # don't draw the page underneath
 
-# ---- Account page: opened by clicking your name in the sidebar.
+# Account page
 if ss.show_account and ss.user:
     st.subheader(f"Your account: {ss.user}")
 
@@ -191,18 +174,17 @@ if ss.show_account and ss.user:
 
     st.markdown("**Delete your account**")
     st.caption("This deletes your account and your saved plan for good. It can't be undone.")
-    # key="delete_account" lets style.css color this one button burgundy.
     if st.button("Delete my account", key="delete_account"):
         delete_account(ss.user)
-        for key in list(ss.keys()):                 # forget everything in this browser tab
+        for key in list(ss.keys()):                
             del ss[key]
         ss.flash = "Your account was deleted. You can keep using StudyPilot without one."
         st.rerun()
 
     st.button("Back to StudyPilot", on_click=lambda: ss.update(show_account=False))
-    st.stop()                                    # don't draw the page underneath
+    st.stop()                                  
 
-# ---- 1. Courses: syllabus in, tasks out ----------------------------------
+# 1. Courses
 if page == "1. Courses":
     semester_start = st.date_input("First day of the semester", date(2026, 8, 24), format="MM/DD/YYYY")
     course = st.text_input("Course name (e.g. PSYC 447)", key="course_name")
@@ -214,8 +196,8 @@ if page == "1. Courses":
                                       WEEKDAYS, key="class_days")
     same_time = same_col.checkbox("Meets at the same time", key="same_time")
 
+  #Class time row
     def time_row(label: str, start_key: str, end_key: str):
-        """'Class time  [10:00 AM] - [11:15 AM]': one label, two time boxes with a dash between."""
         ss.setdefault(start_key, ss.start_all)    # a new day starts from the shared times
         ss.setdefault(end_key, ss.end_all)
         start_col, dash_col, end_col = st.columns([10, 1, 10], vertical_alignment="bottom")
@@ -256,7 +238,7 @@ if page == "1. Courses":
             st.warning("Upload a PDF or paste some text first.")
         else:
             with st.spinner("Reading the syllabus..."):
-                first_day = min(WEEKDAYS.index(d) for d in class_days)   # Tue+Thu -> Tue
+                first_day = min(WEEKDAYS.index(d) for d in class_days)   
                 new = extract_tasks(course, text, semester_start, difficulty, first_day)
             ss.tasks = [t for t in ss.tasks if t.course != course] + new
             ss.classes[course] = {"days": [d for d in WEEKDAYS if d in class_days], "times": class_times}
@@ -264,7 +246,7 @@ if page == "1. Courses":
             ss.go_to = "2. Tasks"
             st.rerun()
 
-# ---- 2. Tasks: the student reviews and edits everything ------------------
+# 2. Tasks
 if page == "2. Tasks":
     if not ss.tasks:
         st.info("No tasks yet. Add a syllabus on the Courses page.")
@@ -292,12 +274,11 @@ if page == "2. Tasks":
                 "flags": st.column_config.TextColumn("Flags", disabled=True)})
         if centered_button("Confirm tasks", type="primary"):
             rows = edited.to_dict("records")
-            # Tasks without a date (e.g. pop quizzes) are allowed: they wait until you add one.
-            def value(r, key, default):        # rows you add by hand may have blanks
+            # Tasks without a date are allowed
+            def value(r, key, default):        
                 return default if pd.isna(r[key]) or r[key] == "" else r[key]
 
             # Same course + title as before = same task: keep its id and progress,
-            # so adding a second syllabus doesn't wipe the first one's sessions.
             old = {(t.course, t.title): t for t in ss.tasks if t.confirmed}
             def same(r):
                 return old.get((value(r, "course", "Other"), value(r, "title", "Task")))
@@ -325,7 +306,7 @@ if page == "2. Tasks":
             ss.go_to = "3. Free time"
             st.rerun()
 
-# ---- 3. Free time ----------------------------------------------------------
+# 3. Free time
 if page == "3. Free time":
     st.write("How many hours are you free on each day, **including time in class**? "
              "Your class times are taken out automatically.")
@@ -371,11 +352,11 @@ if page == "3. Free time":
         ss.go_to = "4. Plan"
         st.rerun()
 
-# ---- 4. Plan ----------------------------------------------------------------
+#4. Plan
 if page == "4. Plan":
     ready = [t for t in ss.tasks if t.confirmed and not t.done and t.due_date]
     no_date = [t for t in ss.tasks if t.confirmed and not t.done and not t.due_date]
-    if no_date:                           # e.g. pop quizzes: nothing to schedule yet
+    if no_date:                           
         st.info("No date yet, so not scheduled: "
                 + ", ".join(f"{t.course}: {t.title}" for t in no_date)
                 + ". Add the date on the Tasks page when it's announced.")
@@ -449,7 +430,7 @@ if page == "4. Plan":
         problems = check_schedule(ss.placed, ss.tasks, study_time())
         st.caption("Schedule check: " + ("all rules met ✓" if not problems else "; ".join(problems)))
 
-# ---- 5. Progress and replanning --------------------------------------------
+#  5. Progress and replanning 
 if page == "5. Progress":
     st.subheader("Check off your sessions")
     if not ss.sessions:
@@ -507,7 +488,7 @@ if page == "5. Progress":
                 st.write("• " + note)
             old = ss.placed
             open_tasks = [t for t in ss.tasks if not t.done and t.due_date]
-            for t in open_tasks:                 # e.g. a new task added from the message
+            for t in open_tasks:               
                 if not any(s.task_id == t.id and s.status in ("planned", "in_progress")
                            for s in ss.sessions):
                     ss.sessions += plan_sessions(t)
@@ -517,6 +498,5 @@ if page == "5. Progress":
                    "see the Plan page for the new schedule.")
 
 # ---- Save: after every click, a logged-in student's plan is written to their file.
-# ---- Without an account, nothing is saved: the plan lasts until the tab is closed.
 if ss.user:
     save_plan(ss.user, ss)
