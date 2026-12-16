@@ -1,4 +1,4 @@
-"""Places study sessions on days. Plain code: no AI in this file."""
+#Places study sessions on days. No AI
 import math
 from collections import defaultdict
 from datetime import date, timedelta
@@ -10,13 +10,11 @@ LEAD_DAYS = 14      # start each task at most this many days before it's due, if
 
 
 def last_study_day(task: Task) -> date:
-    """Work must be finished the day before the due date."""
     return task.due_date - timedelta(days=1)
 
-
+# The days a task's sessions may use
 def days_to_try(task: Task, today: date) -> list[date]:
-    """The days a task's sessions may use, best first: the last LEAD_DAYS days before
-    it's due (earliest first), then, only if needed, earlier days (closest first)."""
+   
     start = max(today, task.due_date - timedelta(days=LEAD_DAYS))
     window, before, day = [], [], start
     while day <= last_study_day(task):
@@ -28,9 +26,8 @@ def days_to_try(task: Task, today: date) -> list[date]:
         day -= timedelta(days=1)
     return window + before
 
-
+#Before scheduling: does the work due by each deadline fit in the time before it?
 def find_conflicts(tasks, avail: Availability, today: date) -> list[dict]:
-    """Before scheduling: does the work due by each deadline fit in the time before it?"""
     open_tasks = sorted([t for t in tasks if not t.done and t.due_date],
                         key=lambda t: t.due_date)
     conflicts, needed = [], 0.0
@@ -46,20 +43,17 @@ def find_conflicts(tasks, avail: Availability, today: date) -> list[dict]:
                               "free": free, "short": round(needed - free, 1)})
     return conflicts
 
-
+#    Decide how many hours each task can get, most important task first.
+#    If everything fits, every task gets all its hours. If not, the least important
+#    work is cut first. Returns {task_id: hours to schedule}.
 def fit_by_priority(tasks, avail: Availability, today: date, weights=WEIGHTS) -> dict:
-    """Decide how many hours each task can get, most important task first.
 
-    If everything fits, every task gets all its hours. If not, the least important
-    work is cut first. Returns {task_id: hours to schedule}.
-    """
     open_tasks = [t for t in tasks if not t.done and t.due_date]
     deadlines = sorted({t.due_date for t in open_tasks})
     free = {d: avail.hours_between(today, d - timedelta(days=1)) for d in deadlines}
     given = {d: 0.0 for d in deadlines}       # hours already handed out, by each deadline
     allowed = {}
     for task in rank(open_tasks, avail, today, weights):
-        # A task's hours use up time before its own deadline and every later one.
         later = [d for d in deadlines if d >= task.due_date]
         room = min(free[d] - given[d] for d in later)
         hours = math.floor(max(0.0, min(task.hours_left, room)) * 100) / 100
@@ -69,13 +63,9 @@ def fit_by_priority(tasks, avail: Availability, today: date, weights=WEIGHTS) ->
     return allowed
 
 
+# Place sessions on days. Returns (placed_sessions, unscheduled_sessions).
 def schedule(tasks, sessions, avail: Availability, today: date, weights=WEIGHTS):
-    """Place sessions on days. Returns (placed_sessions, unscheduled_sessions).
 
-    Step 1: decide what fits, cutting the lowest-priority work first if needed.
-    Step 2: earliest deadline first, place that work in the two weeks before each
-            deadline, using earlier days only when those are full.
-    """
     by_id = {t.id: t for t in tasks}
     allowed = fit_by_priority(tasks, avail, today, weights)
     todo, unscheduled = [], []
