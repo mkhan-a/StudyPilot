@@ -1,4 +1,4 @@
-"""Data shapes: what a Task, a Session and the student's availability look like."""
+#What a Task, a Session and the student's availability look like.
 from datetime import date, timedelta
 from typing import Literal, Optional
 
@@ -31,14 +31,14 @@ class Task(BaseModel):
 
 class Session(BaseModel):
     task_id: str
-    activity: str                     # e.g. "Practice problems 1-10, Ch. 4"
+    activity: str                    
     hours: float
-    day: Optional[date] = None        # None = not placed on the calendar yet
+    day: Optional[date] = None       
     status: Literal["planned", "in_progress", "done", "missed"] = "planned"
 
 
 class Availability(BaseModel):
-    weekly_hours: dict[str, float]    # {"Mon": 3, "Tue": 1.5, ...}
+    weekly_hours: dict[str, float]   
     daily_cap: float = 4.0            # never plan more than this in one day
     blackout: list[date] = []         # days the student can't study at all
 
@@ -57,16 +57,14 @@ class Availability(BaseModel):
         return total
 
 
-# ---- Shapes the AI must return -------------------------------------------
-
 class ExtractedTask(BaseModel):
     title: str
     type: TaskType
     due_text: str                     # copied word for word from the syllabus
     weight: Optional[float] = None    # % of grade, or None if not stated
     points: Optional[float] = None    # points instead of %, if that's what the syllabus uses
-    category: Optional[str] = None    # the grading category it belongs to, e.g. "Homework"
-    category_weight: Optional[float] = None   # that category's % of the grade, e.g. 30
+    category: Optional[str] = None    # the grading category it belongs to
+    category_weight: Optional[float] = None   # that category's % of the grade
     details: str = ""                 # the syllabus's description of the item, copied
     est_hours: float                  # the AI's guess; the student confirms it
 
@@ -89,7 +87,7 @@ class Change(BaseModel):
     kind: Literal["session_done", "session_missed", "deadline_moved",
                   "new_task", "availability_changed", "unclear"]
     task_title: Optional[str] = None  # which task the student means
-    date_text: Optional[str] = None   # a date in the student's words, e.g. "Friday"
+    date_text: Optional[str] = None   # a date in the student's words
     hours: Optional[float] = None     # hours done, or hours for a new task
     day: Optional[str] = None         # e.g. "Sat" for an availability change
     note: str = ""                    # anything else, in plain words
