@@ -1,43 +1,71 @@
 # StudyPilot: An AI Student Study Planner
 
-**Live app:** [PASTE YOUR STREAMLIT URL HERE]
-**Author:** Mahnoor Khan · COSC 462/661 Generative AI and Large Language Models, Fall 2026
+StudyPilot is an AI-powered study planner that helps students turn their course syllabi into a weekly study schedule. Students can paste or upload their syllabi, review the assignments and deadlines extracted by the AI, enter their class schedules and available study hours, and generate a study plan based on their availability.
 
-StudyPilot turns course syllabi into a week-by-week study plan. A student pastes or uploads a syllabus, checks the tasks the AI found, enters their free time and class times, and gets a schedule of concrete study sessions that fits the hours they actually have. When plans change, the student can tell StudyPilot in plain words ("Lab 3 moved to Friday, I'm busy Saturday") and the plan updates.
+Students can also update their schedules without having to start over. For example, they can tell StudyPilot that an assignment was moved to Friday or that they are busy on Saturday, and the app will adjust the schedule accordingly.
 
-The design rule throughout is **AI suggests, plain code decides**: the language model reads and writes language, and ordinary Python code owns every number that must be right (dates, weights, hours, and where each session goes).
+The main idea behind StudyPilot is AI suggests, plain code decides. I wanted to use AI for tasks that involve understanding and generating language, while using Python for calculations and decisions that need to be accurate, such as due dates, grade weights, study hours, and scheduling.
 
 ---
 
-## 1. Project overview and main features
+## Main features
 
-- **Syllabus to task list.** Paste text or upload a PDF syllabus. The AI extracts every graded item with its due date, weight and an hour estimate.
-- **Automatic checking.** Code verifies each item against the syllabus text, works out dates given only as week numbers, splits category weights (e.g. "Homework 30%" across five homeworks), caps unrealistic hour estimates and flags anything it is unsure about.
-- **Student review.** Every task is shown in an editable table with its flags. Nothing is scheduled until the student confirms.
-- **Multiple courses.** Add as many syllabi as needed; each course gets its own color in every table and schedule.
-- **Class times taken out.** Students enter when each class meets (the same time every day, or different times on different days), and those hours are removed from their study time.
-- **Priorities.** Tasks are ranked with a formula from urgency, grade weight, difficulty and effort, and the AI can explain the top priorities in plain words.
-- **Study sessions.** The AI breaks each task into concrete sessions (e.g. "outline the essay", "draft the body"). Code first decides how the task is completed (written, coding, art, presentation, or an exam) from the title and course code, so an essay gets outline-draft-revise steps instead of practice essays, and coding homework gets build-run-fix steps.
-- **Student notes.** A Details column on the Tasks page lets students add what the syllabus leaves out (e.g. "Colab notebook on the professor's GitHub + short report"); the AI follows it when planning.
-- **Schedule.** A deterministic scheduler places sessions on days before each deadline, never over the student's free hours, and reports clearly when there isn't enough time.
-- **Progress and replanning.** Students mark sessions done or in progress, or type changes in their own words; the plan is rebuilt around them.
-- **Optional accounts.** Anyone can use the app without an account. Logging in saves the plan between visits; students can change their password or delete their account.
+Class schedules and availability: 
+Students enter their class days and times, along with the number of hours they are available to study each day. Class hours are automatically accounted for when calculating available study time.
+
+Task priorities: 
+Tasks are ranked based on urgency, grade weight, difficulty, and estimated effort. The AI also explains why certain tasks have a higher priority.
+
+Study session planning: 
+The AI breaks assignments into smaller steps. For example, an essay might be divided into outlining, drafting, and revising, while a coding assignment might involve building, testing, and fixing code. Python first determines the type of assignment so the AI can generate more relevant study sessions.
+
+Additional task details: 
+Students can add notes when the syllabus doesn't provide enough information. For example, they can specify that an assignment requires a Google Colab notebook and a short report. The AI uses these details when generating study sessions.
+
+Automatic scheduling: 
+Python schedules study sessions on available days before their deadlines. It also checks that the schedule stays within the student's available hours and reports when there isn't enough time to complete everything.
+
+Progress tracking and replanning: S
+tudents can mark sessions as completed or in progress. They can also describe changes in their own words, such as updating a due date, adding an assignment, or changing their availability. The app then rebuilds the schedule around those changes.
+
+Optional accounts:
+ Users can use the app without creating an account. Creating an account allows them to save their study plan, change their password, or delete their account.
+
+
+
+
 
 ## 2. GenAI components and architecture
 
-StudyPilot uses Claude Haiku through the Anthropic API. All AI calls go through one file, `core/llm.py`, which requests structured JSON, validates it against a Pydantic schema and retries with the error message if the reply doesn't fit.
+StudyPilot uses Claude Haiku through the Anthropic API. All AI requests are handled in one file, `core/llm.py`. The file asks the AI to return structured JSON, checks the response against a Pydantic schema, and retries the request with the validation error if the response doesn't match the expected format.
 
-| # | GenAI component | Technique | Where |
-|---|---|---|---|
-| 1 | **Task extraction** | Information extraction with structured output and few-shot prompting (due-date words copied exactly, weights, category weights, hour estimates) | `core/extract.py` |
-| 2 | **Output verification** | Code checks every AI answer against the syllabus: date words must appear in the text, weights are checked and split, estimates are capped, doubtful items are flagged | `core/verify.py` |
-| 3 | **Session planning** | Prompt-engineered planning: tasks broken into concrete study steps; code decides the task kind (written, coding, art, presentation) first, retries once, and falls back to a fixed plan for that kind | `core/sessions.py` |
-| 4 | **Natural-language replanning** | Free-text updates parsed into structured changes (work done, missed, new due date, new task, free-time change) that code then applies | `core/updates.py` |
-| 5 | **Priority explanations** | Short explanations of why a task ranks where it does | `core/sessions.py` |
+### GenAI components
 
-**Pipeline**
+1. **Task extraction** (`core/extract.py`)
 
-```
+   Uses information extraction and few-shot prompting to pull assignments, due dates, grade weights, category weights, and estimated completion hours from a syllabus. Due-date wording is copied directly from the syllabus.
+
+2. **Output verification** (`core/verify.py`)
+
+   Python checks the extracted information against the original syllabus. It checks whether due-date wording appears in the text, verifies and splits grade weights, applies limits to hour estimates, and flags information that may need to be reviewed.
+
+3. **Study session planning** (`core/sessions.py`)
+
+   Uses prompt engineering to break assignments into smaller, more specific study steps. Python first determines the assignment type (written, coding, art, or presentation), which helps the AI generate more relevant sessions. If the response doesn't work, the system retries once and then uses a predefined plan for that assignment type.
+
+4. **Natural-language replanning** (`core/updates.py`)
+
+   Allows students to describe changes in their own words. The AI converts these updates into structured changes, such as completed work, missed sessions, new due dates, added assignments, or changes to available study time. Python then applies those changes to the existing plan.
+
+5. **Priority explanations** (`core/sessions.py`)
+
+   Generates short explanations of why an assignment has a particular priority based on its ranking.
+
+### Pipeline
+
+The diagram below shows how AI, Python, and student input work together throughout the planning process.
+
+```text
 Syllabus ──► [AI] Extract ──► [Code] Verify ──► [Student] Confirm ──► [AI] Plan sessions ──► [Code] Schedule ──► Weekly plan
                                                                                                    ▲                  │
                                                                                                    │                  ▼
@@ -122,48 +150,121 @@ python -m eval.eval_plans
 
 No installation or account is needed. If the app shows "This app has gone to sleep", click the button to wake it; it takes about a minute.
 
+
+
 ## 5. Sample inputs and usage
 
-**Quick start with the built-in example**
+### Trying the built-in example
 
-1. In the sidebar, set **Today's date** to **08/24/2026**, the first day of the example semester. If you keep today's real date, the example's deadlines are already past and nothing gets scheduled.
-2. On **1. Courses**, click **Try an example syllabus**. This fills in a sample COSC 462 syllabus, the course name and its class times (Mon/Wed, 4:30–7:10 PM). Click **Extract tasks**.
-3. On **2. Tasks**, review the rows. Notice the flags: quizzes have no dates (pop quizzes), and category weights such as Homework 30% are split across HW1–HW5. Click **Confirm tasks**.
-4. On **3. Free time**, enter your free hours per day (for example 3 on weekdays, 5 on weekends). Class time is subtracted automatically. Click **Confirm free time**.
-5. On **4. Plan**, click **Break tasks into sessions**, then **Make my schedule**.
-6. On **5. Progress**, mark a session done, or type an update such as:
+1. In the sidebar, change **Today's date** to **08/24/2026**, which is the first day of the example semester. If you leave it set to today's actual date, the example deadlines will already be in the past, so no study sessions will be scheduled.
+
+2. Go to **1. Courses** and click **Try an example syllabus**. This loads a sample COSC 462 syllabus, along with the course name and class schedule (Monday and Wednesday, 4:30–7:10 PM). Then click **Extract tasks**.
+
+3. Go to **2. Tasks** and review the extracted assignments. You may notice that the quizzes have no due dates because they are pop quizzes. You will also see that category weights, such as Homework (30%), are divided across the individual assignments (HW1–HW5). Click **Confirm tasks** when you're done.
+
+4. Go to **3. Free time** and enter how many hours you are available to study each day. For example, you can enter 3 hours on weekdays and 5 hours on weekends. StudyPilot automatically accounts for your class time. Click **Confirm free time**.
+
+5. Go to **4. Plan**. Click **Break tasks into sessions** to divide assignments into smaller steps, then click **Make my schedule** to generate your study plan.
+
+6. Go to **5. Progress** to track your work. You can mark a study session as completed or enter an update in your own words. For example:
    - `I did 2 hours of HW1`
    - `HW2 moved to Friday`
    - `I'm busy Saturday`
    - `Add a quiz due next Monday, about 2 hours`
 
-**Using your own syllabus:** enter the course name, the days and times the class meets, and the first day of the semester, then upload the PDF or paste the text.
+### Using your own syllabus
 
-**Accounts (optional):** click **Log in** in the sidebar to create an account and save your plan. Click **Hi \<name\>!** at the top of the sidebar to change your password or delete your account.
+Enter the course name, class days and times, and the first day of the semester. Then upload a text-based PDF of your syllabus or paste the syllabus text directly into the app.
 
-## 6. Known limitations
+### Optional accounts
 
-- **Week-number dates are the weakest case.** When a syllabus gives only "Week 9" and states the weekday somewhere else (e.g. "due Sundays"), the date is often wrong. In testing, only 18% of these dates were correct (vs. 95% for dates in tables). Such items are flagged for the student to check.
-- **Class details are entered by hand.** The course name, class days, class times and semester start are typed by the student and can't be checked against the syllabus. A mistake (wrong day, AM vs. PM) carries into the plan.
-- **One study plan per student.** Each account holds a single plan covering all courses; there are no separate plans per semester or "what-if" plans.
-- **Hours, not clock times.** The scheduler plans hours per day, not specific times of day.
-- **Title-based rules.** Task kinds and hour caps come from words in the task title, so written work with an uninformative title (e.g. "LD #1") gets no kind. Category weights are split equally among items.
-- **Undated items aren't scheduled.** Pop quizzes and other items with no date stay off the plan until the student adds a date.
-- **No calendar or Blackboard link.** If a due date changes, the student updates it by hand or by typing the change.
-- **Saved accounts don't last on Streamlit Cloud.** The deployed app stores accounts as files, and Streamlit Community Cloud deletes those files when the app restarts (after about 12 hours without visitors, or on each redeploy). Accounts persist when the app is run locally; a hosted database would fix this.
-- **Pasted text or text-based PDFs only.** Scanned syllabi or photos are not supported.
-- **Privacy.** Syllabus text is sent to the Anthropic API for processing; don't upload anything with personal information.
-- **Evaluation scope.** The test sets are small (10 syllabi with 148 hand-labeled items, 20 test students, 10 update messages, 27 planning tasks), labeled by one person who also designed the rules, and the AI tests were run once or twice. The syllabus PDFs used for testing belong to their instructors and are not included in this repository, so the extraction test can't be rerun without them.
+You can use StudyPilot without creating an account. If you want to save your study plan, click **Log in** in the sidebar to create an account. To change your password or delete your account, click **Hi \<name\>!** at the top of the sidebar.
 
+##  Known limitations
+
+Week-number dates are less reliable: 
+The AI has a harder time determining due dates when a syllabus only provides a week number instead of an actual date. For example, if a syllabus says "Week 9" and mentions elsewhere that assignments are due on Sundays, the calculated date may be incorrect. In testing, only 18.5% of these dates were correct, compared to 94.7% for dates listed in tables. These items are flagged for students to double-check.
+
+Class information is entered manually:
+ Students must enter their course names, class days, class times, and semester start dates themselves. The app does not verify this information against the syllabus, so incorrect entries can affect the schedule.
+
+One study plan per account: 
+Each account can have one study plan covering all courses. There is currently no option to create separate plans for different semesters or compare different scheduling scenarios.
+
+Schedules are based on hours: 
+The scheduler determines how many hours a student should spend studying each day, but it does not assign specific start and end times to individual sessions.
+
+Assignment types depend on task titles:
+ Python uses keywords in assignment titles to determine the type of work required and which hour caps to apply. Assignments with unclear titles, such as "LD #1," may not be categorized correctly. Category weights are also divided equally among assignments.
+
+Assignments without due dates are not scheduled:
+ Pop quizzes and other assignments without a specific due date remain off the schedule until the student adds a date.
+
+No calendar or Blackboard integration: 
+StudyPilot does not currently connect to a student's calendar or Blackboard account. Students must update assignment deadlines themselves or tell the app when something changes.
+
+Account persistence on Streamlit Cloud: 
+The current deployment stores account information in files. Streamlit Community Cloud can delete these files when the app restarts, meaning saved accounts may not persist. Accounts work when running the app locally, but using a hosted database would be a better solution.
+
+Scanned syllabi are not supported:
+ Students can upload text-based PDFs or paste syllabus text, but scanned documents and images are not supported.
+
+Privacy: 
+Syllabus text is sent to the Anthropic API for processing. Students should avoid uploading documents containing personal information.
+
+Limited evaluation data:
+ The evaluation used a relatively small dataset: 10 syllabi, 20 test students, 10 replanning messages, and 27 planning tasks. The test cases were labeled by one person who also designed the rules, and the AI evaluations were only run once or twice. The original syllabus PDFs were not included in the repository, so the extraction evaluation cannot be fully reproduced without them.
 ## Evaluation summary
 
-| Test | Result |
-|---|---|
-| 1. Extraction (148 items, 10 syllabi) | Precision 78.9%, recall 75.7%; 70.3% correct weights, 47.3% correct dates (94.7% for dates in tables, 18.5% for week numbers); 100% of wrong items flagged by the verifier |
-| 2. Scheduling (20 test students) | Plans breaking a rule: StudyPilot 0/20, rule-based 0/20, LLM-only 4/20 (6 violations). Deadlines met: 61%, 34%, 64%. Shortfall reported for impossible workloads: 5/5, 0/5, 5/5 |
-| 3. Replanning (10 messages) | 12/12 changes understood, no invented changes, 10/10 schedules still valid, 68% of each plan unchanged |
-| 4. Weight settings | Changing the weights changed the schedule for 9 of 20 students |
-| 5. Task kinds and hour caps (148 items) | Kind accuracy 61.5% (Dec 7 rules) to 92.6%; hour-cap accuracy 88.5% to 98.0% |
-| 6. Session plans (108 plans) | 100% pass on all checks with and without code-decided kinds; read by hand, the AI alone added unrequested write-ups to 3 of 6 coding plans vs. 0 of 6 |
+I tested StudyPilot across six areas to see how well it extracts assignments, creates schedules, handles changes, and generates study sessions.
 
-Full results are in `eval/results/`.
+### 1. Task extraction (148 items across 10 syllabi)
+
+- Precision: 78.9%
+- Recall: 75.7%
+- Correct grade weights: 70.3%
+- Correct due dates: 47.3% overall
+  - Dates listed in tables: 94.7%
+  - Dates based on week numbers: 18.5%
+- The verifier flagged 100% of incorrect items.
+
+### 2. Scheduling (20 test students)
+
+- StudyPilot generated schedules without breaking any scheduling rules (0/20).
+- The rule-based scheduler also had no scheduling rule violations (0/20).
+- The LLM-only approach broke a scheduling rule in 4 out of 20 plans, with 6 total violations.
+- Deadline completion rates:
+  - StudyPilot: 61%
+  - Rule-based: 34%
+  - LLM-only: 64%
+- StudyPilot correctly identified all 5 impossible workloads.
+
+### 3. Replanning (10 messages)
+
+- All 12 requested changes were understood correctly.
+- No changes were invented by the AI.
+- All 10 updated schedules still followed the scheduling rules.
+- On average, 68% of each original plan remained unchanged.
+
+### 4. Weight settings
+
+Changing the priority formula weights affected the schedules of 9 out of 20 students.
+
+### 5. Task types and hour caps (148 items)
+
+After updating the classification rules:
+
+- Task type accuracy improved from 61.5% to 92.6%.
+- Hour-cap accuracy improved from 88.5% to 98.0%.
+
+### 6. Study session plans (108 plans)
+
+- All plans passed the automated checks, both with and without Python determining the assignment type first.
+- During manual review, the AI alone added unrequested written reports to 3 out of 6 coding plans.
+- When Python determined the assignment type first, this happened in 0 out of 6 coding plans.
+
+### Additional testing notes
+
+One thing I noticed during testing was that AI-generated results can vary between runs. Using Python to verify extracted information and handle scheduling helped keep StudyPilot's plans within the scheduling rules, even when the AI's output changed.
+
+Full results are available in `eval/results/`.
