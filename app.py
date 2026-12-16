@@ -17,7 +17,7 @@ from core.updates import apply_changes, parse_update, update_progress, what_chan
 
 st.set_page_config(page_title="StudyPilot", page_icon=":mortar_board:", layout="wide")
 
-# Memory: Streamlit reruns this whole file on every click
+# Memory
 ss = st.session_state
 ss.setdefault("tasks", [])
 ss.setdefault("sessions", [])
@@ -367,15 +367,17 @@ if page == "4. Plan":
                                                      sorted({t.course for t in ready})))
         st.subheader("Priorities")
         ranked = rank(ready, study_time(), today)
+        st.caption("Ranked by deadline, grade weight, difficulty and hours still needed. "
+                   "Most important first.")
         st.dataframe(tint(pd.DataFrame([{
-            "task": t.title, "course": t.course, "due": f"{t.due_date:%m/%d/%Y}",
-            **{k: round(v, 2) for k, v in factors(t, study_time(), today).items() if k != "at_risk"},
-            "at risk": factors(t, study_time(), today)["at_risk"]} for t in ranked]),
-            [t.course for t in ranked]), width="stretch")
+            "rank": i, "task": t.title, "course": t.course, "due": f"{t.due_date:%m/%d/%Y}",
+            "at risk": "Yes" if factors(t, study_time(), today)["at_risk"] else ""}
+            for i, t in enumerate(ranked, 1)]),
+            [t.course for t in ranked]), width="stretch", hide_index=True)
         if st.button("Explain the top 3"):
             for t in ranked[:3]:
                 st.write(f"**{t.title}:** {explain_priority(t, factors(t, study_time(), today))}")
-
+              
         st.subheader("Step 1: Plan study sessions")
         for c in find_conflicts(ready, study_time(), today):
             st.error(f"Not enough time before {c['by']:%m/%d/%Y}: you need {c['needed']:g} h "
